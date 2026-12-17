@@ -1,4 +1,4 @@
-# Jepto MCP
+# Jepto MCP: Google Ads, GA4 and Meta Ads MCP server for Claude and ChatGPT
 
 Your Google Ads, Google Analytics 4 (GA4), Search Console, Meta Ads and Google Business Profile data in Claude, ChatGPT, Cursor, Gemini CLI, Antigravity and any other app that supports MCP (Model Context Protocol). Ask about campaigns, KPIs, budgets and clients in plain English, get answers from your live data, and build full Jepto reports without leaving the chat.
 
