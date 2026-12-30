@@ -1,7 +1,7 @@
 {
   "source": "microsoftAds",
   "name": "Microsoft Ads",
-  "schemaVersion": "1.0.2",
+  "schemaVersion": "1.0.3",
   "entities": [
     {
       "name": "reporting",
@@ -32,7 +32,9 @@
           "format": {
             "type": "percentage",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "(Clicks ÷ Impressions) × 100"
         },
         {
           "name": "microsoftAds.spend",
@@ -56,7 +58,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Clicks"
         },
         {
           "name": "microsoftAds.avgCpm",
@@ -68,7 +72,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "(Spend ÷ Impressions) × 1,000"
         },
         {
           "name": "microsoftAds.avgPosition",
@@ -96,7 +102,9 @@
           "format": {
             "type": "percentage",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "(Conversions ÷ Clicks) × 100"
         },
         {
           "name": "microsoftAds.costPerConversion",
@@ -108,7 +116,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Conversions"
         },
         {
           "name": "microsoftAds.viewThroughConversions",
@@ -173,7 +183,9 @@
             "type": "decimal",
             "precision": 2,
             "suffix": "×"
-          }
+          },
+          "calculated": true,
+          "formula": "Conversion Value ÷ Spend"
         },
         {
           "name": "microsoftAds.revenuePerConversion",
@@ -185,7 +197,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Conversion Value ÷ Conversions"
         },
         {
           "name": "microsoftAds.assists",
@@ -205,7 +219,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Assists"
         },
         {
           "name": "microsoftAds.revenuePerAssist",
@@ -217,7 +233,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Conversion Value ÷ Assists"
         },
         {
           "name": "microsoftAds.impressionSharePercent",
@@ -309,7 +327,9 @@
           "format": {
             "type": "percentage",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "(Low quality clicks ÷ Clicks) × 100"
         },
         {
           "name": "microsoftAds.lowQualityImpressions",
@@ -329,7 +349,9 @@
           "format": {
             "type": "percentage",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "(Low quality impressions ÷ Impressions) × 100"
         },
         {
           "name": "microsoftAds.phoneImpressions",
@@ -453,7 +475,8 @@
           "format": {
             "type": "percentage",
             "precision": 2
-          }
+          },
+          "calculated": true
         },
         {
           "name": "microsoftAds.allCostPerConversion",
@@ -465,7 +488,8 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true
         },
         {
           "name": "microsoftAds.allRevenue",
@@ -490,7 +514,9 @@
             "type": "decimal",
             "precision": 2,
             "suffix": "×"
-          }
+          },
+          "calculated": true,
+          "formula": "All revenue ÷ Spend"
         },
         {
           "name": "microsoftAds.allRevenuePerConversion",
@@ -502,7 +528,8 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true
         },
         {
           "name": "microsoftAds.videoViews",
@@ -578,7 +605,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Video views"
         },
         {
           "name": "microsoftAds.avgWatchTimePerVideoView",
@@ -614,7 +643,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Sales"
         },
         {
           "name": "microsoftAds.revenuePerSale",
@@ -646,7 +677,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Installs"
         },
         {
           "name": "microsoftAds.revenuePerInstall",
@@ -685,7 +718,7 @@
           "label": "Conversion rate (by clicks)",
           "kind": "metric",
           "type": "number",
-          "description": "Conversion rate (%) from clicks; same basis as API ConversionRate, as an explicit calculated measure. For session-based rates, join session data from another source—Microsoft Ads reports do not expose sessions. Calculated in Jepto from other fields in this report using the formula on the metric.",
+          "description": "Conversion rate (%) from clicks, on the same basis as the API's ConversionRate. Calculated in Jepto from other fields in this report. Microsoft Ads reports do not include sessions, so session-based rates are not available here.",
           "aggregation": "AVG",
           "calculated": true,
           "formula": "(Conversions ÷ Clicks) × 100"

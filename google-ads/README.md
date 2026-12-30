@@ -6,7 +6,7 @@ Connect Google Ads to Claude, ChatGPT, Cursor and any other MCP client with the 
 https://mcp.jepto.com
 ```
 
-There's nothing to install: Jepto hosts the server and you sign in with OAuth. Your Google Ads data comes from the Google Ads account you've connected in Jepto, with the same 19 metrics and 69 dimensions you get in Jepto Reports and Data Chat. [Connection steps for each client](https://github.com/jepto/mcp#connect) are in the main README.
+There's nothing to install: Jepto hosts the server and you sign in with OAuth. Your Google Ads data comes from the Google Ads account you've connected in Jepto, with the same 24 metrics and 135 dimensions you get in Jepto Reports and Data Chat. [Connection steps for each client](https://github.com/jepto/mcp#connect) are in the main README.
 
 ## What you can ask
 
@@ -56,7 +56,7 @@ This is the kind of `analytics_query` call an assistant makes for you. Field nam
 
 ## Fields
 
-88 fields (19 metrics, 69 dimensions), from version 1.4.3 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
+159 fields (24 metrics, 135 dimensions), from version 1.11.0 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
 
 ### Metrics
 
@@ -81,6 +81,11 @@ This is the kind of `analytics_query` call an assistant makes for you. Field nam
 | `googleAds.searchClickShare` | Search click share | AVG | Percentage | Clicks your Search ads received, as a share of the clicks they could have received. |
 | `googleAds.searchBudgetLostImpressionShare` | Search budget lost IS | AVG | Percentage | Share of eligible Search impressions your ads missed because the budget ran out. |
 | `googleAds.searchRankLostImpressionShare` | Search rank lost IS | AVG | Percentage | Share of eligible Search impressions your ads missed because of low Ad Rank. |
+| `googleAds.allConversions` | All conv. | SUM |  | Every conversion counted, including actions not set as primary. The Conversions column counts primary actions only. |
+| `googleAds.allConversionsValue` | All conv. value | SUM | Currency | Value of every conversion counted, including actions not set as primary. |
+| `googleAds.phoneCalls` | Phone calls | SUM |  | Calls people made by tapping or dialling the phone number shown on your ads and call assets. Not available by search term, keyword, device, hour or conversion action. |
+| `googleAds.phoneImpressions` | Phone impr. | SUM |  | Times the phone number on your ads and call assets was shown. Not available by search term, keyword, device, hour or conversion action. |
+| `googleAds.phoneThroughRate` | PTR | Calculated: Phone calls ÷ Phone impr. | Percentage | Phone-through rate: phone calls divided by the times your phone number was shown, as a percentage. |
 
 ### Dimensions
 
@@ -107,7 +112,7 @@ This is the kind of `analytics_query` call an assistant makes for you. Field nam
 | `googleAds.campaignCriterionNegative` | Negative criterion | boolean | Whether the criterion is excluded (negative targeting) at the campaign level. |
 | `googleAds.biddingStrategyId` | Bidding strategy ID | number | Unique identifier for the campaign's bidding strategy in Google Ads. |
 | `googleAds.biddingStrategyName` | Bidding strategy name | string | Name of the bidding strategy applied to this campaign. |
-| `googleAds.biddingStrategyType` | Bidding strategy type | string | Type of bid strategy used (e.g. Target CPA, Maximize Conversions, Manual CPC). |
+| `googleAds.biddingStrategyType` | Portfolio bid strategy type | string | Type of the portfolio bid strategy, from the account's shared bid strategies. Empty or no rows when campaigns use their own strategy. For each campaign's strategy, see Bid strategy type (campaignBiddingStrategyType). |
 | `googleAds.adGroupId` | Ad group ID | number | Unique identifier for the ad group. |
 | `googleAds.adGroupName` | Ad group | string | Name of the ad group. |
 | `googleAds.adGroupStatus` | Ad group status | string | Current delivery status of the ad group (enabled, paused, or removed). |
@@ -120,6 +125,7 @@ This is the kind of `analytics_query` call an assistant makes for you. Field nam
 | `googleAds.searchTerm` | Search term | string | The actual search query entered by a user that triggered your ad. |
 | `googleAds.searchTermStatus` | Search term status | string | Whether the search term is included or excluded in your targeting. |
 | `googleAds.adStatus` | Ad status | string | Current delivery status of the ad (enabled, paused, or removed). |
+| `googleAds.adFinalUrls` | Final URLs | string | Landing page addresses set on the ad. When the ad has more than one, they are listed separated by semicolons. |
 | `googleAds.adId` | Ad ID | number | Unique identifier for the ad. |
 | `googleAds.adName` | Ad | string | Name of the ad. |
 | `googleAds.adType` | Ad type | string | Format of the ad (e.g. Responsive Search Ad, Responsive Display Ad). |
@@ -144,8 +150,8 @@ This is the kind of `analytics_query` call an assistant makes for you. Field nam
 | `googleAds.unexpandedFinalUrl` | Landing page URL | string | Landing page URL set on the ad, before Google expands it. Ad spend by landing page uses this URL. |
 | `googleAds.detailPlacement` | Placement | string | Specific website or app where your Display ad was shown. |
 | `googleAds.displayKeywordText` | Display keyword | string | Keyword used to target Display Network placements. |
-| `googleAds.ageRangeType` | Age range | string | Age range of users targeted or who saw your ads (e.g. 18–24, 25–34). |
-| `googleAds.genderType` | Gender | string | Gender of users targeted or who saw your ads. |
+| `googleAds.ageRangeType` | Age range | string | Age range of users targeted or who saw your ads (e.g. 18–24, 25–34). Search, Display and Video campaigns only; Performance Max has no age or gender report. Show age and gender in separate tables. |
+| `googleAds.genderType` | Gender | string | Gender of users targeted or who saw your ads. Search, Display and Video campaigns only; Performance Max has no age or gender report. Show age and gender in separate tables. |
 | `googleAds.countryCriterionId` | Country criterion ID | number | Numeric code identifying the targeted country in Google Ads. |
 | `googleAds.userLocationCountryCriterionId` | User location country ID | number | Numeric code identifying the country where the user was physically located when the ad was shown. |
 | `googleAds.performanceMaxPlacementDisplayName` | Performance Max placement name | string | Display name of the placement where your Performance Max ad appeared. |
@@ -155,6 +161,71 @@ This is the kind of `analytics_query` call an assistant makes for you. Field nam
 | `googleAds.customerDescriptiveName` | Account name | string | Name of the Google Ads account. |
 | `googleAds.customerCurrencyCode` | Account currency | string | Currency used by the Google Ads account. |
 | `googleAds.customerTimeZone` | Account time zone | string | Time zone configured for the Google Ads account. |
+| `googleAds.conversionActionName` | Conversion action | string | Name of the conversion action that recorded the conversion. Only works with conversion columns, not with clicks, impressions or cost. |
+| `googleAds.conversionActionCategory` | Conversion category | string | Category of the conversion action, such as purchase, lead or phone call. Only works with conversion columns. |
+| `googleAds.campaignBiddingStrategyType` | Bid strategy type | string | Bid strategy the campaign uses, such as Target CPA, Maximize conversions or Manual CPC. Set for both standard and portfolio strategies. |
+| `googleAds.campaignTargetCpa` | Target CPA | number | Target cost per conversion set on a Target CPA campaign, in the account currency. Empty for portfolio strategies. Set only on Target CPA campaigns; for Maximize conversions use Target CPA (Maximize conversions), for portfolio strategies use Portfolio target CPA. |
+| `googleAds.campaignMaxConversionsTargetCpa` | Target CPA (Maximize conversions) | number | Optional target cost per conversion set on a Maximize conversions campaign, in the account currency. |
+| `googleAds.campaignTargetRoas` | Target ROAS | number | Target return on ad spend set on a Target ROAS campaign: conversion value divided by cost (3.5 means 350%). |
+| `googleAds.campaignMaxConversionValueTargetRoas` | Target ROAS (Maximize conversion value) | number | Optional target return on ad spend set on a Maximize conversion value campaign: conversion value divided by cost. |
+| `googleAds.campaignTargetImpressionShareLocation` | Target impression share location | string | Where on the results page a Target impression share campaign aims to show: anywhere, top or absolute top. |
+| `googleAds.campaignTargetImpressionShareFraction` | Target impression share | number | Share of eligible auctions a Target impression share campaign aims to appear in. Shown as a percentage. |
+| `googleAds.campaignTargetImpressionShareMaxCpc` | Max. CPC bid limit | number | Highest cost per click a Target impression share campaign may bid, in the account currency. |
+| `googleAds.biddingStrategyTargetCpa` | Portfolio target CPA | number | Target cost per conversion set on a portfolio Target CPA strategy, in the account currency. |
+| `googleAds.biddingStrategyMaxConversionsTargetCpa` | Portfolio target CPA (Maximize conversions) | number | Target cost per conversion set on a portfolio Maximize conversions strategy, in the account currency. |
+| `googleAds.biddingStrategyMaxConversionValueTargetRoas` | Portfolio target ROAS (Maximize conversion value) | number | Target return on ad spend set on a portfolio Maximize conversion value strategy: conversion value divided by cost. |
+| `googleAds.accessibleBiddingStrategyName` | Bid strategy name (incl. manager-owned) | string | Name of the bid strategy the campaign uses, including portfolio strategies owned by the manager account. |
+| `googleAds.accessibleBiddingStrategyType` | Portfolio bid strategy type (incl. manager-owned) | string | Type of the bid strategy the campaign uses, including portfolio strategies owned by the manager account. |
+| `googleAds.biddingStrategyTargetRoas` | Portfolio target ROAS | number | Target return on ad spend set on a portfolio Target ROAS strategy: conversion value divided by cost. |
+| `googleAds.campaignCriterionKeywordText` | Campaign keyword | string | Keyword text set at campaign level. Campaign-level keywords are negative keywords that block the whole campaign. |
+| `googleAds.campaignCriterionKeywordMatchType` | Campaign keyword match type | string | Match type of a campaign-level keyword: broad, phrase or exact. |
+| `googleAds.sharedSetId` | Shared list ID | number | Unique ID of a shared list, such as a negative keyword list. |
+| `googleAds.sharedSetName` | Shared list name | string | Name of a shared list in the shared library, such as a negative keyword list or placement exclusion list. |
+| `googleAds.sharedSetType` | Shared list type | string | What the shared list holds, such as negative keywords or negative placements. |
+| `googleAds.sharedSetStatus` | Shared list status | string | Whether the shared list is enabled or removed. |
+| `googleAds.sharedSetMemberCount` | Shared list size | number | Number of keywords or placements in the shared list. |
+| `googleAds.sharedSetReferenceCount` | Campaigns using list | number | Number of campaigns the shared list is applied to. |
+| `googleAds.sharedCriterionKeywordText` | Shared list keyword | string | Keyword text inside a shared negative keyword list. |
+| `googleAds.sharedCriterionKeywordMatchType` | Shared list keyword match type | string | Match type of a keyword in a shared negative keyword list. |
+| `googleAds.sharedCriterionType` | Shared list item type | string | Kind of item in the shared list, such as keyword or placement. |
+| `googleAds.campaignSharedSetStatus` | Shared list link status | string | Whether the shared list is currently applied to the campaign. |
+| `googleAds.customerAssetFieldType` | Account asset type | string | Type of asset linked at account level (for example sitelink, call or callout). |
+| `googleAds.customerAssetStatus` | Account asset link status | string | Whether the account-level asset link is enabled or removed. |
+| `googleAds.campaignAssetFieldType` | Campaign asset type | string | Type of asset linked to the campaign (for example sitelink, call or callout). |
+| `googleAds.campaignAssetStatus` | Campaign asset link status | string | Whether the campaign-level asset link is enabled, paused or removed. |
+| `googleAds.assetApprovalStatus` | Asset approval status | string | Google Ads policy approval status of the asset. |
+| `googleAds.assetReviewStatus` | Asset review status | string | Google Ads policy review status of the asset. |
+| `googleAds.assetText` | Asset text | string | Text content of a text asset, such as a headline or description. |
+| `googleAds.sitelinkText` | Sitelink text | string | Link text shown for a sitelink asset. |
+| `googleAds.hourOfDay` | Hour of day | number | Hour of the day (0 to 23) in which the ad activity happened. |
+| `googleAds.dayOfWeek` | Day of week | string | Day of the week in which the ad activity happened (for example Monday). |
+| `googleAds.adScheduleDayOfWeek` | Ad schedule day | string | Day of the week in an ad schedule rule (for example Monday). |
+| `googleAds.adScheduleStartHour` | Ad schedule start hour | number | Start hour (0 to 23) of an ad schedule rule. |
+| `googleAds.adScheduleEndHour` | Ad schedule end hour | number | End hour (0 to 24) of an ad schedule rule. |
+| `googleAds.campaignCriterionBidModifier` | Bid adjustment | number | Bid modifier applied to the campaign criterion. 1 means no change. |
+| `googleAds.qualityScore` | Quality score | number | Keyword quality score from 1 to 10, shown once Google Ads has enough data. Current value; not available by date in Google Ads. Search keywords only. |
+| `googleAds.creativeQualityScore` | Ad relevance | string | How relevant the ad is to the keyword (below average, average or above average). |
+| `googleAds.postClickQualityScore` | Landing page experience | string | Landing page experience rating for the keyword (below average, average or above average). |
+| `googleAds.searchPredictedCtr` | Expected CTR | string | Predicted click-through rate for the keyword in search (below average, average or above average). |
+| `googleAds.adStrength` | Ad strength | string | Google Ads rating of a responsive search ad's strength (for example poor, average, good or excellent). |
+| `googleAds.rsaHeadlines` | Headlines | string | Headlines of a responsive search ad, separated by semicolons. A pinned headline shows its position in brackets. Filters match the joined text. |
+| `googleAds.rsaDescriptions` | Descriptions | string | Descriptions of a responsive search ad, separated by semicolons. A pinned description shows its position in brackets. Filters match the joined text. |
+| `googleAds.rsaPath1` | Display path 1 | string | First display path text of a responsive search ad. |
+| `googleAds.rsaPath2` | Display path 2 | string | Second display path text of a responsive search ad. |
+| `googleAds.assetPerformanceLabel` | Asset performance | string | Performance label of an asset used in an ad (for example best, good, low or learning). |
+| `googleAds.adAssetFieldType` | Ad asset type | string | Type of asset used in the ad (for example headline, description or image). |
+| `googleAds.adAssetPinnedField` | Pinned position | string | Position where the asset is pinned in the ad. Blank when not pinned. |
+| `googleAds.adAssetEnabled` | Ad asset enabled | boolean | Whether the asset is enabled in the ad. |
+| `googleAds.campaignTargetGoogleSearch` | Targets Google Search | boolean | Whether the campaign serves on Google Search. |
+| `googleAds.campaignTargetSearchNetwork` | Targets search partners | boolean | Whether the campaign serves on the Google Search Partners network. |
+| `googleAds.campaignTargetContentNetwork` | Targets Display Network | boolean | Whether the campaign serves on the Display Network. |
+| `googleAds.geoTargetRegion` | Region | string | Region where the ad was shown, by name. |
+| `googleAds.geoTargetCity` | City | string | City of the user's location or area of interest that triggered the ad, as Google's full name (for example 'Sydney,New South Wales,Australia'). |
+| `googleAds.geoTargetMostSpecificLocation` | Location | string | Most specific location where the ad was shown, by name (city, region or country). |
+| `googleAds.geoTargetCountry` | Country | string | Country where the ad was shown, by name. |
+| `googleAds.geoTargetPostalCode` | Postcode | string | Postcode where the ad was shown, by name. |
+| `googleAds.geoLocationType` | Location type | string | Whether the location is where the user was (location of presence) or an area they searched for or showed interest in (area of interest). |
+| `googleAds.campaignLocationTarget` | Targeted location | string | Location targeted by the campaign, by name. With measures, shows performance per targeted location. |
 
 ## Cross-platform fields
 

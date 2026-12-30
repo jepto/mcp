@@ -6,7 +6,7 @@ Connect Google Analytics 4 to Claude, ChatGPT, Cursor and any other MCP client w
 https://mcp.jepto.com
 ```
 
-There's nothing to install: Jepto hosts the server and you sign in with OAuth. Your GA4 data comes from the GA4 account you've connected in Jepto, with the same 31 metrics and 29 dimensions you get in Jepto Reports and Data Chat. [Connection steps for each client](https://github.com/jepto/mcp#connect) are in the main README.
+There's nothing to install: Jepto hosts the server and you sign in with OAuth. Your GA4 data comes from the GA4 account you've connected in Jepto, with the same 32 metrics and 30 dimensions you get in Jepto Reports and Data Chat. [Connection steps for each client](https://github.com/jepto/mcp#connect) are in the main README.
 
 ## What you can ask
 
@@ -45,7 +45,7 @@ This is the kind of `analytics_query` call an assistant makes for you. Field nam
 
 ## Fields
 
-60 fields (31 metrics, 29 dimensions), from version 1.1.2 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
+62 fields (32 metrics, 30 dimensions), from version 1.2.0 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
 
 ### Metrics
 
@@ -66,9 +66,10 @@ This is the kind of `analytics_query` call an assistant makes for you. Field nam
 | `googleAnalytics4.transactions` | Transactions | SUM |  | Count of purchase transactions. |
 | `googleAnalytics4.purchaseRevenue` | Purchase revenue | SUM | Currency | Total revenue generated from purchases, in your account currency. |
 | `googleAnalytics4.totalRevenue` | Total revenue | SUM | Currency | Total revenue across all transaction types recorded, in your account currency. |
-| `googleAnalytics4.transactionsPerPurchaser` | Transactions per purchaser | AVG |  | Average number of transactions per user who made a purchase. |
+| `googleAnalytics4.transactionsPerPurchaser` | Transactions per purchaser | Calculated: Transactions ÷ Total purchasers |  | Average number of transactions per user who made a purchase. |
+| `googleAnalytics4.totalPurchasers` | Total purchasers | MAX |  | Number of users who made at least one purchase. |
 | `googleAnalytics4.averagePurchaseRevenue` | Avg. purchase revenue | Calculated: Purchase revenue ÷ Transactions | Currency | Average revenue generated per purchase transaction. |
-| `googleAnalytics4.purchaserRate` | Purchaser rate | Calculated: Transactions ÷ Active users | Percentage | Percentage of active users who made a purchase: purchasers ÷ active users. |
+| `googleAnalytics4.purchaserRate` | Purchaser rate | Calculated: Total purchasers ÷ Active users | Percentage | Percentage of active users who made a purchase: purchasers ÷ active users. |
 | `googleAnalytics4.conversions` | Conversions | SUM |  | Number of completed conversion actions you are measuring (e.g. purchases, sign-ups, leads). |
 | `googleAnalytics4.engagementRate` | Engagement rate | Calculated: Engaged sessions ÷ Sessions | Percentage | Percentage of sessions that were engaged (lasted 10+ seconds, had a conversion, or had 2+ page views): engaged sessions ÷ total sessions. |
 | `googleAnalytics4.userEngagementDuration` | User engagement duration | SUM | duration | Total time users spent engaged with your site or app, in seconds. |
@@ -99,6 +100,7 @@ This is the kind of `analytics_query` call an assistant makes for you. Field nam
 | `googleAnalytics4.region` | Region | string | Geographic region for user activity. |
 | `googleAnalytics4.city` | City | string | City associated with user activity. |
 | `googleAnalytics4.deviceCategory` | Device category | string | Desktop, mobile, or tablet. |
+| `googleAnalytics4.newVsReturning` | New / returning | string | Whether the user is new or returning during the period. |
 | `googleAnalytics4.platform` | Platform | string | Platform used for the session (Web, iOS, Android). |
 | `googleAnalytics4.platformDeviceCategory` | Platform + device | string | Platform and device category combined (e.g. web / mobile, iOS / tablet). |
 | `googleAnalytics4.browser` | Browser | string | Web browser used for the session. |

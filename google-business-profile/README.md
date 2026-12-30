@@ -6,7 +6,7 @@ Connect Google Business Profile to Claude, ChatGPT, Cursor and any other MCP cli
 https://mcp.jepto.com
 ```
 
-There's nothing to install: Jepto hosts the server and you sign in with OAuth. Your Business Profile data comes from the Business Profile account you've connected in Jepto, with the same 30 metrics and 70 dimensions you get in Jepto Reports and Data Chat. [Connection steps for each client](https://github.com/jepto/mcp#connect) are in the main README.
+There's nothing to install: Jepto hosts the server and you sign in with OAuth. Your Business Profile data comes from the Business Profile account you've connected in Jepto, with the same 30 metrics and 80 dimensions you get in Jepto Reports and Data Chat. [Connection steps for each client](https://github.com/jepto/mcp#connect) are in the main README.
 
 ## What you can ask
 
@@ -21,7 +21,7 @@ Google Business Profile is read-only through the MCP: the assistant can query yo
 
 ## Fields
 
-100 fields (30 metrics, 70 dimensions), from version 1.1.12 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
+110 fields (30 metrics, 80 dimensions), from version 1.2.1 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
 
 ### Locations
 
@@ -62,8 +62,18 @@ Each location's profile details, categories, address and rating.
 | `googleBusinessProfile.openInfo` | Open info | object | Business hours and open/closed status for the location. |
 | `googleBusinessProfile.openInfoStatus` | Open status | string (calculated) | Whether the business location is currently open for business. |
 | `googleBusinessProfile.attributes` | Business attributes | object[] | Attributes of the business (e.g. accessibility features, accepted payment methods). |
-| `googleBusinessProfile.locationPrimaryServices` | Primary services | string (calculated) | Services listed for this business location, based on the primary category. |
-| `googleBusinessProfile.locationAdditionalServices` | Additional services | string (calculated) | Services listed for this business location, based on the additional categories. |
+| `googleBusinessProfile.locationPrimaryServices` | Primary services | string | Services listed under the location's primary category, separated by commas. Includes Google's predefined services and custom services. |
+| `googleBusinessProfile.locationAdditionalServices` | Additional services | string | Services listed under the location's additional categories, separated by commas. Includes Google's predefined services and custom services. |
+| `googleBusinessProfile.locationServiceName` | Service | string | Name of a service offered at this business location. Shows one row per service. |
+| `googleBusinessProfile.locationServiceType` | Service type | string | Whether the service is one of Google's predefined services (structured) or a custom service added by the business (freeForm). |
+| `googleBusinessProfile.locationServiceTypeId` | Service type ID | string | Google's ID for a predefined service, such as job_type_id:deep_clean. Empty for custom services. |
+| `googleBusinessProfile.locationServiceCategory` | Service category | string | Business category the service is listed under. |
+| `googleBusinessProfile.locationServiceCategoryId` | Service category ID | string | Google's ID for the business category the service is listed under, such as categories/gcid:plumber. |
+| `googleBusinessProfile.locationServiceCategoryScope` | Service category scope | string | Whether the service is listed under the primary category (primary) or an additional category (additional). |
+| `googleBusinessProfile.locationServiceDescription` | Service description | string | Description of the service, as entered on the Business Profile. |
+| `googleBusinessProfile.locationServiceLanguageCode` | Service language | string | Language of a custom service's name and description, such as en. |
+| `googleBusinessProfile.locationServicePrice` | Service price | number | Price shown for the service on the Business Profile, in its own currency. |
+| `googleBusinessProfile.locationServicePriceCurrency` | Service price currency | string | Currency of the service price, such as AUD. |
 | `googleBusinessProfile.locationMapsLink` | Maps Link | string (calculated) | Google Maps URL for this business location. |
 | `googleBusinessProfile.locationReviewLink` | Review Link | string (calculated) | Google review URL for this business location. |
 
@@ -79,7 +89,7 @@ Customer reviews, star ratings and whether you've replied.
 | `googleBusinessProfile.reviewCount` | Review count | COUNT_DISTINCT |  | Number of distinct reviews in the queried date range. |
 | `googleBusinessProfile.repliedReviewCount` | Replied reviews | COUNT_DISTINCT |  | Distinct reviews with an owner reply (reply date present). |
 | `googleBusinessProfile.unrepliedReviewCount` | Unreplied reviews | Calculated: Review count − Replied reviews |  | Reviews in range without an owner reply. |
-| `googleBusinessProfile.replyRate` | Reply rate | Calculated: Replied reviews ÷ Review count |  | Share of reviews in range that have an owner reply. |
+| `googleBusinessProfile.replyRate` | Reply rate | Calculated: Replied reviews ÷ Review count | Percentage | Share of reviews in range that have an owner reply. |
 
 #### Dimensions
 
@@ -151,10 +161,10 @@ Daily calls, direction requests, website clicks, bookings and Search and Maps im
 
 | Field | Label | Aggregation | Format | Description |
 |---|---|---|---|---|
-| `googleBusinessProfile.searchImpressions` | Search impressions | SUM |  | Number of times the business profile appeared in Google Search results. (Desktop + Mobile) |
+| `googleBusinessProfile.searchImpressions` | Search impressions | SUM |  | Number of times the business profile appeared in Google Search results, on desktop and mobile. |
 | `googleBusinessProfile.searchImpressionsDesktop` | Search impressions (desktop) | SUM |  | Number of times the business profile appeared in Google Search results on desktop. |
 | `googleBusinessProfile.searchImpressionsMobile` | Search impressions (mobile) | SUM |  | Number of times the business profile appeared in Google Search results on mobile. |
-| `googleBusinessProfile.mapsImpressions` | Maps impressions | SUM |  | Number of times the business profile appeared in Google Maps results. (Desktop + Mobile) |
+| `googleBusinessProfile.mapsImpressions` | Maps impressions | SUM |  | Number of times the business profile appeared in Google Maps results, on desktop and mobile. |
 | `googleBusinessProfile.mapsImpressionsDesktop` | Maps impressions (desktop) | SUM |  | Number of times the business profile appeared in Google Maps results on desktop. |
 | `googleBusinessProfile.mapsImpressionsMobile` | Maps impressions (mobile) | SUM |  | Number of times the business profile appeared in Google Maps results on mobile. |
 | `googleBusinessProfile.directionRequests` | Direction requests | SUM |  | Number of times users requested directions to the business location. |
@@ -165,8 +175,8 @@ Daily calls, direction requests, website clicks, bookings and Search and Maps im
 | `googleBusinessProfile.bookings` | Bookings | SUM |  | Number of bookings made through the business profile. |
 | `googleBusinessProfile.clicks` | Clicks | Calculated: (Website clicks + Call clicks) + Direction requests |  | Number of clicks on the business profile: website clicks, calls and direction requests combined. |
 | `googleBusinessProfile.impressions` | Impressions | Calculated: Search impressions + Maps impressions |  | Number of times the business profile appeared in Google Search and Maps, on desktop and mobile. |
-| `googleBusinessProfile.desktopImpressions` | Impressions (desktop) | Calculated: Search impressions (desktop) + Maps impressions (desktop) |  | Number of times the business profile appeared in Google Search and Maps on desktop. Multiple impressions by a unique user within a single day are counted once. |
-| `googleBusinessProfile.mobileImpressions` | Impressions (mobile) | Calculated: Search impressions (mobile) + Maps impressions (mobile) |  | Number of times the business profile appeared in Google Search and Maps on mobile. Multiple impressions by a unique user within a single day are counted once. |
+| `googleBusinessProfile.desktopImpressions` | Impressions (desktop) | Calculated: Search impressions (desktop) + Maps impressions (desktop) |  | Number of times the business profile appeared in Google Search and Maps on desktop. |
+| `googleBusinessProfile.mobileImpressions` | Impressions (mobile) | Calculated: Search impressions (mobile) + Maps impressions (mobile) |  | Number of times the business profile appeared in Google Search and Maps on mobile. |
 | `googleBusinessProfile.searchClickThroughRate` | Search CTR | Calculated: Website clicks ÷ Search impressions | Percentage | Percentage of Search impressions that resulted in a website click: web clicks ÷ search impressions. |
 | `googleBusinessProfile.mapsClickThroughRate` | Maps CTR | Calculated: Website clicks ÷ Maps impressions | Percentage | Percentage of Maps impressions that resulted in a website click: web clicks ÷ maps impressions. |
 | `googleBusinessProfile.callClickThroughRateSearch` | Call CTR (Search) | Calculated: Call clicks ÷ Search impressions | Percentage | Percentage of Search impressions that resulted in a call click: call clicks ÷ search impressions. |

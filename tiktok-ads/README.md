@@ -20,7 +20,7 @@ TikTok Ads is read-only through the MCP: the assistant can query your data but c
 
 ## Fields
 
-258 fields (203 metrics, 55 dimensions), from version 1.0.2 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
+258 fields (203 metrics, 55 dimensions), from version 1.0.3 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
 
 ### Metrics
 
@@ -30,26 +30,26 @@ TikTok Ads is read-only through the MCP: the assistant can query your data but c
 | `tiktokAds.impressions` | Impressions | SUM |  | Number of times your ads were shown. |
 | `tiktokAds.clicks` | Clicks | SUM |  | Number of clicks to your destination URL (landing page) from your ads. |
 | `tiktokAds.reach` | Reach | MAX |  | Number of unique users who saw your ads at least once. |
-| `tiktokAds.result` | Results | SUM |  | Times your ad delivered your selected optimization goal. Not available at campaign level—use ad group or ad breakdowns. |
+| `tiktokAds.result` | Results | SUM |  | Times your ad delivered your selected optimization goal. Reported at ad group and ad level, not at campaign level. |
 | `tiktokAds.conversion` | Conversions | SUM |  | Secondary conversion events attributed to your ads. |
-| `tiktokAds.costPerConversion` | Cost per conversion | AVG | Currency | Average spend for each conversion: spend divided by conversions. |
+| `tiktokAds.costPerConversion` | Cost per conversion | Calculated: Spend ÷ Conversions | Currency | Average spend for each conversion: spend divided by conversions. |
 | `tiktokAds.conversionRate` | Conversion rate | AVG | Percentage | Percentage of impressions that resulted in a conversion: conversions ÷ impressions. |
 | `tiktokAds.conversionRateV2` | Conversion rate (by clicks) | AVG | Percentage | Percentage of clicks that resulted in a conversion: conversions ÷ clicks. |
 | `tiktokAds.realTimeConversion` | Real-time conversions | SUM |  | Conversions tracked in real time during the reporting period. |
 | `tiktokAds.realTimeCostPerConversion` | Real-time cost per conversion | AVG | Currency | Average spend per conversion using real-time conversion data. |
 | `tiktokAds.realTimeConversionRate` | Real-time CVR | AVG | Percentage | Real-time conversion rate: conversions ÷ clicks. |
 | `tiktokAds.realTimeConversionRateV2` | Real-time CVR (by impressions) | AVG | Percentage | Real-time conversion rate (v2): conversions ÷ impressions. |
-| `tiktokAds.costPerResult` | Cost per result | AVG | Currency | Average spend for each result: spend divided by results (your selected optimization goal). |
+| `tiktokAds.costPerResult` | Cost per result | Calculated: Spend ÷ Results | Currency | Average spend for each result: spend divided by results (your selected optimization goal). |
 | `tiktokAds.resultRate` | Result rate | AVG | Percentage | Percentage of impressions that achieved your selected optimization goal: results ÷ impressions. |
 | `tiktokAds.realTimeResult` | Real-time results | SUM |  | Results tracked in real time during the reporting period. |
 | `tiktokAds.realTimeCostPerResult` | Real-time cost per result | AVG | Currency | Average spend per result using real-time result data. |
 | `tiktokAds.realTimeResultRate` | Real-time result rate | AVG | Percentage | Real-time result rate: results ÷ impressions. |
 | `tiktokAds.secondaryGoalResult` | Secondary goal results | SUM |  | Secondary goal results attributed to your ads. |
-| `tiktokAds.costPerSecondaryGoalResult` | Cost per secondary goal result | AVG | Currency | Average spend for each secondary goal result. |
+| `tiktokAds.costPerSecondaryGoalResult` | Cost per secondary goal result | Calculated: Spend ÷ Secondary goal results | Currency | Average spend for each secondary goal result. |
 | `tiktokAds.secondaryGoalResultRate` | Secondary goal result rate | AVG | Percentage | Percentage of impressions that achieved the secondary goal: secondary goal results ÷ impressions. |
 | `tiktokAds.totalLandingPageView` | Total landing page views | SUM |  | Total number of landing page views attributed to your ads. |
-| `tiktokAds.cpc` | CPC | AVG | Currency | Average cost per click (spend divided by clicks). Shown in account currency. |
-| `tiktokAds.cpm` | CPM | AVG | Currency | Average cost per 1,000 impressions. Shown in account currency. |
+| `tiktokAds.cpc` | CPC | Calculated: Spend ÷ Clicks | Currency | Average cost per click (spend divided by clicks). Shown in account currency. |
+| `tiktokAds.cpm` | CPM | Calculated: (Spend ÷ Impressions) × 1,000 | Currency | Average cost per 1,000 impressions. Shown in account currency. |
 | `tiktokAds.ctr` | CTR | AVG | Percentage | Click-through rate: clicks divided by impressions. Shown as a percentage in TikTok Ads Manager. |
 | `tiktokAds.grossImpressions` | Gross impressions | SUM |  | Total gross impressions including duplicate counts. |
 | `tiktokAds.costPer1000Reached` | Cost per 1,000 people reached | AVG | Currency | Average cost to reach 1,000 unique people (CPM-style reach efficiency). |
@@ -96,94 +96,94 @@ TikTok Ads is read-only through the MCP: the assistant can query your data but c
 | `tiktokAds.ttPlaylistVisitRate` | Playlist visit rate | AVG | Percentage | Percentage of impressions that led to a playlist visit: playlist visits ÷ impressions. |
 | `tiktokAds.completePaymentRoas` | Complete payment ROAS | AVG | Decimal (×) | Return on ad spend for complete payments: total complete payment value ÷ spend. |
 | `tiktokAds.completePayment` | Complete payments | SUM |  | Number of complete payment events attributed to your ads. |
-| `tiktokAds.costPerCompletePayment` | Cost per complete payment | AVG | Currency | Average spend per complete payment: spend ÷ complete payments. |
+| `tiktokAds.costPerCompletePayment` | Cost per complete payment | Calculated: Spend ÷ Complete payments | Currency | Average spend per complete payment: spend ÷ complete payments. |
 | `tiktokAds.completePaymentRate` | Complete payment rate | AVG | Percentage | Percentage of clicks that resulted in a complete payment: complete payments ÷ clicks. |
 | `tiktokAds.valuePerCompletePayment` | Value per complete payment | AVG | Currency | Average value per complete payment event. |
 | `tiktokAds.totalCompletePaymentRate` | Total complete payment rate | AVG | Percentage | Percentage of total impressions that resulted in a complete payment: complete payments ÷ impressions. |
-| `tiktokAds.costPerLandingPageView` | Cost per landing page view | AVG | Currency | Average spend per landing page view: spend ÷ landing page views. |
+| `tiktokAds.costPerLandingPageView` | Cost per landing page view | Calculated: Spend ÷ Total landing page views | Currency | Average spend per landing page view: spend ÷ landing page views. |
 | `tiktokAds.landingPageViewRate` | Landing page view rate | AVG | Percentage | Percentage of clicks that resulted in a landing page view: landing page views ÷ clicks. |
 | `tiktokAds.totalPageview` | Total page views | SUM |  | Total number of page views on your landing page attributed to your ads. |
-| `tiktokAds.costPerPageview` | Cost per page view | AVG | Currency | Average spend per page view: spend ÷ page views. |
+| `tiktokAds.costPerPageview` | Cost per page view | Calculated: Spend ÷ Total page views | Currency | Average spend per page view: spend ÷ page views. |
 | `tiktokAds.pageviewRate` | Page view rate | AVG | Percentage | Percentage of clicks that resulted in a page view: page views ÷ clicks. |
 | `tiktokAds.avgValuePerPageview` | Avg value per page view | AVG | Currency | Average revenue per page view on your landing page. |
 | `tiktokAds.totalValuePerPageview` | Total value per page view | AVG | Currency | Total revenue attributed to page views on your landing page. |
 | `tiktokAds.buttonClick` | Button clicks | SUM |  | Number of button clicks on your landing page attributed to your ads. |
-| `tiktokAds.costPerButtonClick` | Cost per button click | AVG | Currency | Average spend per button click: spend ÷ button clicks. |
+| `tiktokAds.costPerButtonClick` | Cost per button click | Calculated: Spend ÷ Button clicks | Currency | Average spend per button click: spend ÷ button clicks. |
 | `tiktokAds.buttonClickRate` | Button click rate | AVG | Percentage | Percentage of clicks that resulted in a button click on your landing page: button clicks ÷ clicks. |
 | `tiktokAds.valuePerButtonClick` | Value per button click | AVG | Currency | Average value per button click on your landing page. |
 | `tiktokAds.totalButtonClickValue` | Total button click value | SUM | Currency | Total value attributed to button click events on your landing page. |
 | `tiktokAds.webEventAddToCart` | (Page) Add to cart | SUM |  | Web event measured on your landing page after an ad click. |
-| `tiktokAds.costPerWebEventAddToCart` | Cost per add to cart (Page) | AVG | Currency | Average spend per add-to-cart event on your landing page: spend ÷ add to carts. |
+| `tiktokAds.costPerWebEventAddToCart` | Cost per add to cart (Page) | Calculated: Spend ÷ (Page) Add to cart | Currency | Average spend per add-to-cart event on your landing page: spend ÷ add to carts. |
 | `tiktokAds.webEventAddToCartRate` | (Page) Add to cart rate | AVG | Percentage | Percentage of clicks that resulted in an add-to-cart event on your landing page: add to carts ÷ clicks. |
 | `tiktokAds.valuePerWebEventAddToCart` | Value per add to cart (Page) | AVG | Currency | Average value per add-to-cart event on your landing page. |
 | `tiktokAds.totalWebEventAddToCartValue` | Total add to cart value (Page) | SUM | Currency | Total revenue attributed to add-to-cart events on your landing page. |
 | `tiktokAds.initiateCheckout` | Initiate checkout | SUM |  | Number of checkout initiations on your landing page attributed to your ads. |
-| `tiktokAds.costPerInitiateCheckout` | Cost per initiate checkout | AVG | Currency | Average spend per checkout initiation: spend ÷ initiate checkouts. |
+| `tiktokAds.costPerInitiateCheckout` | Cost per initiate checkout | Calculated: Spend ÷ Initiate checkout | Currency | Average spend per checkout initiation: spend ÷ initiate checkouts. |
 | `tiktokAds.initiateCheckoutRate` | Initiate checkout rate | AVG | Percentage | Percentage of clicks that resulted in a checkout initiation: initiate checkouts ÷ clicks. |
 | `tiktokAds.valuePerInitiateCheckout` | Value per initiate checkout | AVG | Currency | Average value per checkout initiation on your landing page. |
 | `tiktokAds.totalInitiateCheckoutValue` | Total initiate checkout value | SUM | Currency | Total revenue attributed to checkout initiations on your landing page. |
 | `tiktokAds.pageEventSearch` | (Page) Search | SUM |  | Number of search events on your landing page attributed to your ads. |
-| `tiktokAds.costPerPageEventSearch` | Cost per search (Page) | AVG | Currency | Average spend per search event on your landing page: spend ÷ searches. |
+| `tiktokAds.costPerPageEventSearch` | Cost per search (Page) | Calculated: Spend ÷ (Page) Search | Currency | Average spend per search event on your landing page: spend ÷ searches. |
 | `tiktokAds.pageEventSearchRate` | (Page) Search rate | AVG | Percentage | Percentage of clicks that resulted in a search event on your landing page: searches ÷ clicks. |
 | `tiktokAds.valuePerPageEventSearch` | Value per search (Page) | AVG | Currency | Average value per search event on your landing page. |
 | `tiktokAds.totalPageEventSearchValue` | Total search value (Page) | SUM | Currency | Total revenue attributed to search events on your landing page. |
 | `tiktokAds.onWebOrder` | (Page) Order | SUM |  | Web event measured on your landing page after an ad click. |
-| `tiktokAds.costPerOnWebOrder` | Cost per order (Page) | AVG | Currency | Average spend per order on your landing page: spend ÷ orders. |
+| `tiktokAds.costPerOnWebOrder` | Cost per order (Page) | Calculated: Spend ÷ (Page) Order | Currency | Average spend per order on your landing page: spend ÷ orders. |
 | `tiktokAds.onWebOrderRate` | (Page) Order rate | AVG | Percentage | Percentage of clicks that resulted in an order on your landing page: orders ÷ clicks. |
 | `tiktokAds.valuePerOnWebOrder` | Value per order (Page) | AVG | Currency | Average value per order on your landing page. |
 | `tiktokAds.totalOnWebOrderValue` | Total order value (Page) | SUM | Currency | Total revenue attributed to orders on your landing page. |
 | `tiktokAds.addBilling` | Add billing | SUM |  | Number of payment info additions attributed to your ads. |
-| `tiktokAds.costPerAddBilling` | Cost per add billing | AVG | Currency | Average spend per payment info addition: spend ÷ add billing events. |
+| `tiktokAds.costPerAddBilling` | Cost per add billing | Calculated: Spend ÷ Add billing | Currency | Average spend per payment info addition: spend ÷ add billing events. |
 | `tiktokAds.addBillingRate` | Add billing rate | AVG | Percentage | Percentage of clicks that resulted in a payment info addition: add billing events ÷ clicks. |
 | `tiktokAds.valuePerAddBilling` | Value per add billing | AVG | Currency | Average value per payment info addition. |
 | `tiktokAds.totalAddBillingValue` | Total add billing value | SUM | Currency | Total value attributed to payment info addition events. |
 | `tiktokAds.onWebAddToWishlist` | (Page) Add to wishlist | SUM |  | Number of add-to-wishlist events on your landing page attributed to your ads. |
-| `tiktokAds.costPerOnWebAddToWishlist` | Cost per add to wishlist (Page) | AVG | Currency | Average spend per add-to-wishlist event on your landing page: spend ÷ wishlist adds. |
+| `tiktokAds.costPerOnWebAddToWishlist` | Cost per add to wishlist (Page) | Calculated: Spend ÷ (Page) Add to wishlist | Currency | Average spend per add-to-wishlist event on your landing page: spend ÷ wishlist adds. |
 | `tiktokAds.onWebAddToWishlistPerClick` | (Page) Add to wishlist per click | SUM |  | Wishlist add events per click on your landing page. |
 | `tiktokAds.valuePerOnWebAddToWishlist` | Value per add to wishlist (Page) | AVG | Currency | Average value per add-to-wishlist event on your landing page. |
 | `tiktokAds.totalOnWebAddToWishlistValue` | Total add to wishlist value (Page) | SUM | Currency | Total revenue attributed to add-to-wishlist events on your landing page. |
 | `tiktokAds.onWebSubscribe` | (Page) Subscribe | SUM |  | Number of subscription events on your landing page attributed to your ads. |
-| `tiktokAds.costPerOnWebSubscribe` | Cost per subscribe (Page) | AVG | Currency | Average spend per subscription event on your landing page: spend ÷ subscribes. |
+| `tiktokAds.costPerOnWebSubscribe` | Cost per subscribe (Page) | Calculated: Spend ÷ (Page) Subscribe | Currency | Average spend per subscription event on your landing page: spend ÷ subscribes. |
 | `tiktokAds.onWebSubscribePerClick` | (Page) Subscribe per click | SUM |  | Subscription events per click on your landing page. |
 | `tiktokAds.valuePerOnWebSubscribe` | Value per subscribe (Page) | AVG | Currency | Average value per subscription event on your landing page. |
 | `tiktokAds.totalOnWebSubscribeValue` | Total subscribe value (Page) | SUM | Currency | Total revenue attributed to subscription events on your landing page. |
 | `tiktokAds.form` | Form submissions | SUM |  | Number of form submissions attributed to your ads. |
-| `tiktokAds.costPerForm` | Cost per form | AVG | Currency | Average spend for each form submission: spend ÷ form submissions. |
+| `tiktokAds.costPerForm` | Cost per form | Calculated: Spend ÷ Form submissions | Currency | Average spend for each form submission: spend ÷ form submissions. |
 | `tiktokAds.formRate` | Form submission rate | AVG | Percentage | Percentage of clicks that resulted in a form submission: form submissions ÷ clicks. |
 | `tiktokAds.valuePerForm` | Value per form | AVG | Currency | Average value per form submission. |
 | `tiktokAds.totalFormValue` | Total form value | SUM | Currency | Total value attributed to form submissions. |
 | `tiktokAds.downloadStart` | Download starts | SUM |  | Number of download starts attributed to your ads. |
-| `tiktokAds.costPerDownloadStart` | Cost per download start | AVG | Currency | Average spend per download start: spend ÷ download starts. |
+| `tiktokAds.costPerDownloadStart` | Cost per download start | Calculated: Spend ÷ Download starts | Currency | Average spend per download start: spend ÷ download starts. |
 | `tiktokAds.downloadStartRate` | Download start rate | AVG | Percentage | Percentage of clicks that resulted in a download start: download starts ÷ clicks. |
 | `tiktokAds.valuePerDownloadStart` | Value per download start | AVG | Currency | Average value per download start. |
 | `tiktokAds.totalDownloadStartValue` | Total download start value | SUM | Currency | Total value attributed to download start events. |
 | `tiktokAds.customPageEvents` | (Page) Custom events | SUM |  | Number of custom events on your landing page attributed to your ads. |
-| `tiktokAds.costPerCustomPageEvent` | Cost per custom event (Page) | AVG | Currency | Average spend per custom event on your landing page: spend ÷ custom events. |
+| `tiktokAds.costPerCustomPageEvent` | Cost per custom event (Page) | Calculated: Spend ÷ (Page) Custom events | Currency | Average spend per custom event on your landing page: spend ÷ custom events. |
 | `tiktokAds.customPageEventRate` | (Page) Custom event rate | AVG | Percentage | Percentage of clicks that resulted in a custom event on your landing page: custom events ÷ clicks. |
 | `tiktokAds.valuePerCustomPageEvent` | Value per custom event (Page) | AVG | Currency | Average value per custom event on your landing page. |
 | `tiktokAds.customPageEventsValue` | Total custom event value (Page) | SUM | Currency | Total value attributed to custom events on your landing page. |
 | `tiktokAds.pageBrowseView` | (Page) Browse views | SUM |  | Number of browse events on your landing page attributed to your ads. |
-| `tiktokAds.costPerPageBrowseView` | Cost per browse view (Page) | AVG | Currency | Average spend per browse event on your landing page: spend ÷ browse views. |
+| `tiktokAds.costPerPageBrowseView` | Cost per browse view (Page) | Calculated: Spend ÷ (Page) Browse views | Currency | Average spend per browse event on your landing page: spend ÷ browse views. |
 | `tiktokAds.pageBrowseViewRate` | (Page) Browse view rate | AVG | Percentage | Percentage of clicks that resulted in a browse event on your landing page: browse views ÷ clicks. |
 | `tiktokAds.totalPageBrowseViewValue` | Total browse view value (Page) | SUM | Currency | Total value attributed to browse events on your landing page. |
 | `tiktokAds.valuePerPageBrowseView` | Value per browse view (Page) | AVG | Currency | Average value per browse event on your landing page. |
 | `tiktokAds.onlineConsult` | (Page) Online consults | SUM |  | Number of online consult events on your landing page attributed to your ads. |
-| `tiktokAds.costPerOnlineConsult` | Cost per online consult (Page) | AVG | Currency | Average spend per online consult event: spend ÷ online consults. |
+| `tiktokAds.costPerOnlineConsult` | Cost per online consult (Page) | Calculated: Spend ÷ (Page) Online consults | Currency | Average spend per online consult event: spend ÷ online consults. |
 | `tiktokAds.onlineConsultRate` | Online consult rate (Page) | AVG | Percentage | Percentage of clicks that resulted in an online consult event: online consults ÷ clicks. |
 | `tiktokAds.valuePerOnlineConsult` | Value per online consult (Page) | AVG | Currency | Average value per online consult event on your landing page. |
 | `tiktokAds.totalOnlineConsultValue` | Total online consult value (Page) | SUM | Currency | Total value attributed to online consult events on your landing page. |
 | `tiktokAds.userRegistration` | User registrations | SUM | Decimal (×) | Number of user registration events attributed to your ads. |
-| `tiktokAds.costPerUserRegistration` | Cost per user registration | AVG | Decimal (×) | Average spend per user registration: spend ÷ user registrations. |
+| `tiktokAds.costPerUserRegistration` | Cost per user registration | Calculated: Spend ÷ User registrations | Decimal (×) | Average spend per user registration: spend ÷ user registrations. |
 | `tiktokAds.userRegistrationRate` | User registration rate | AVG | Decimal (×) | Percentage of clicks that resulted in a user registration: user registrations ÷ clicks. |
 | `tiktokAds.valuePerUserRegistration` | Value per user registration | AVG | Decimal (×) | Average value per user registration event. |
 | `tiktokAds.totalUserRegistrationValue` | Total user registration value | AVG | Decimal (×) | Total value attributed to user registration events. |
 | `tiktokAds.pageContentViewEvents` | (Page) Content views | SUM |  | Number of content view events on your landing page attributed to your ads. |
-| `tiktokAds.costPerPageContentViewEvent` | Cost per content view (Page) | AVG | Currency | Average spend per content view event on your landing page: spend ÷ content views. |
+| `tiktokAds.costPerPageContentViewEvent` | Cost per content view (Page) | Calculated: Spend ÷ (Page) Content views | Currency | Average spend per content view event on your landing page: spend ÷ content views. |
 | `tiktokAds.pageContentViewEventRate` | (Page) Content view rate | AVG | Percentage | Percentage of clicks that resulted in a content view on your landing page: content views ÷ clicks. |
 | `tiktokAds.valuePerPageContentViewEvent` | Value per content view (Page) | AVG | Currency | Average value per content view event on your landing page. |
 | `tiktokAds.totalPageViewContentEventsValue` | Total content view value (Page) | SUM | Currency | Total value attributed to content view events on your landing page. |
 | `tiktokAds.productDetailsPageBrowse` | (Page) Product detail views | SUM |  | Number of product detail page views attributed to your ads. |
-| `tiktokAds.costPerProductDetailsPageBrowse` | Cost per product detail view (Page) | AVG | Currency | Average spend per product detail page view: spend ÷ product detail views. |
+| `tiktokAds.costPerProductDetailsPageBrowse` | Cost per product detail view (Page) | Calculated: Spend ÷ (Page) Product detail views | Currency | Average spend per product detail page view: spend ÷ product detail views. |
 | `tiktokAds.productDetailsPageBrowseRate` | (Page) Product detail view rate | AVG | Percentage | Percentage of clicks that resulted in a product detail page view: product detail views ÷ clicks. |
 | `tiktokAds.valuePerProductDetailsPageBrowse` | Value per product detail view (Page) | AVG | Currency | Average value per product detail page view. |
 | `tiktokAds.totalProductDetailsPageBrowseValue` | Total product detail view value (Page) | SUM | Currency | Total value attributed to product detail page views. |
@@ -193,39 +193,39 @@ TikTok Ads is read-only through the MCP: the assistant can query your data but c
 | `tiktokAds.realTimeAppInstall` | Real-time app installs | SUM |  | App installs tracked in real time during the reporting period. |
 | `tiktokAds.realTimeAppInstallCost` | Real-time app install cost | SUM | Currency | Real-time cost per app install: spend ÷ real-time app installs. |
 | `tiktokAds.appInstall` | App installs | SUM |  | Number of app installs attributed to your ads. |
-| `tiktokAds.costPerAppInstall` | Cost per app install | AVG | Currency | Average spend per app install: spend ÷ app installs. |
+| `tiktokAds.costPerAppInstall` | Cost per app install | Calculated: Spend ÷ App installs | Currency | Average spend per app install: spend ÷ app installs. |
 | `tiktokAds.registration` | Registrations (App) | SUM | Decimal (×) | Number of registration events in your app attributed to your ads. |
-| `tiktokAds.costPerRegistration` | Cost per registration | AVG | Decimal (×) | Average spend for each registration event: spend ÷ registrations. |
+| `tiktokAds.costPerRegistration` | Cost per registration | Calculated: Spend ÷ Registrations (App) | Decimal (×) | Average spend for each registration event: spend ÷ registrations. |
 | `tiktokAds.registrationRate` | Registration rate (App) | AVG | Decimal (×) | Percentage of app installs that resulted in a registration: registrations ÷ app installs. |
 | `tiktokAds.totalRegistration` | Total registrations (App) | AVG | Decimal (×) | Total number of registration events in your app attributed to your ads. |
 | `tiktokAds.costPerTotalRegistration` | Cost per total registration (App) | AVG | Decimal (×) | Average spend per registration in your app: spend ÷ total registrations. |
 | `tiktokAds.purchase` | Purchases (App) | SUM |  | Number of purchase events in your app attributed to your ads. |
-| `tiktokAds.costPerPurchase` | Cost per purchase | AVG | Currency | Average spend for each purchase: spend ÷ purchases. |
+| `tiktokAds.costPerPurchase` | Cost per purchase | Calculated: Spend ÷ Purchases (App) | Currency | Average spend for each purchase: spend ÷ purchases. |
 | `tiktokAds.purchaseRate` | Purchase rate (App) | AVG | Percentage | Percentage of app installs that resulted in a purchase: purchases ÷ app installs. |
 | `tiktokAds.totalPurchase` | Total purchases (App) | SUM |  | Total number of purchase events in your app attributed to your ads. |
-| `tiktokAds.costPerTotalPurchase` | Cost per total purchase (App) | AVG | Currency | Average spend per purchase in your app: spend ÷ total purchases. |
+| `tiktokAds.costPerTotalPurchase` | Cost per total purchase (App) | Calculated: Spend ÷ Total purchases (App) | Currency | Average spend per purchase in your app: spend ÷ total purchases. |
 | `tiktokAds.valuePerTotalPurchase` | Value per purchase (App) | AVG | Currency | Average value per purchase in your app. |
 | `tiktokAds.totalPurchaseValue` | Total purchase value (App) | SUM | Currency | Total revenue attributed to purchases in your app. |
 | `tiktokAds.totalActivePayRoas` | Total active pay ROAS | AVG | Decimal (×) | Return on ad spend for active pay events: total active pay value ÷ spend. |
 | `tiktokAds.appEventAddToCart` | Add to cart (App) | SUM |  | Number of add-to-cart events in your app attributed to your ads. |
-| `tiktokAds.costPerAppEventAddToCart` | Cost per add to cart (App) | AVG | Currency | Average spend per add-to-cart event in your app: spend ÷ add to carts. |
+| `tiktokAds.costPerAppEventAddToCart` | Cost per add to cart (App) | Calculated: Spend ÷ Add to cart (App) | Currency | Average spend per add-to-cart event in your app: spend ÷ add to carts. |
 | `tiktokAds.appEventAddToCartRate` | Add to cart rate (App) | AVG | Percentage | Percentage of app installs that resulted in an add-to-cart: add to carts ÷ app installs. |
 | `tiktokAds.totalAppEventAddToCart` | Total add to cart (App) | SUM |  | Total number of add-to-cart events in your app attributed to your ads. |
-| `tiktokAds.costPerTotalAppEventAddToCart` | Cost per total add to cart (App) | AVG | Currency | Average spend per total add-to-cart in your app: spend ÷ total add to carts. |
+| `tiktokAds.costPerTotalAppEventAddToCart` | Cost per total add to cart (App) | Calculated: Spend ÷ Total add to cart (App) | Currency | Average spend per total add-to-cart in your app: spend ÷ total add to carts. |
 | `tiktokAds.valuePerTotalAppEventAddToCart` | Value per add to cart (App) | AVG | Currency | Average value per add-to-cart event in your app. |
 | `tiktokAds.totalAppEventAddToCartValue` | Total add to cart value (App) | SUM | Currency | Total revenue attributed to add-to-cart events in your app. |
 | `tiktokAds.checkout` | Checkouts (App) | SUM |  | Number of checkout events in your app attributed to your ads. |
-| `tiktokAds.costPerCheckout` | Cost per checkout | AVG | Currency | Average spend for each checkout event: spend ÷ checkouts. |
+| `tiktokAds.costPerCheckout` | Cost per checkout | Calculated: Spend ÷ Checkouts (App) | Currency | Average spend for each checkout event: spend ÷ checkouts. |
 | `tiktokAds.checkoutRate` | Checkout rate (App) | AVG | Percentage | Percentage of app installs that resulted in a checkout: checkouts ÷ app installs. |
 | `tiktokAds.totalCheckout` | Total checkouts (App) | SUM |  | Total number of checkout events in your app attributed to your ads. |
-| `tiktokAds.costPerTotalCheckout` | Cost per total checkout (App) | AVG | Currency | Average spend per checkout in your app: spend ÷ total checkouts. |
+| `tiktokAds.costPerTotalCheckout` | Cost per total checkout (App) | Calculated: Spend ÷ Total checkouts (App) | Currency | Average spend per checkout in your app: spend ÷ total checkouts. |
 | `tiktokAds.valuePerCheckout` | Value per checkout (App) | AVG | Currency | Average value per checkout event in your app. |
 | `tiktokAds.totalCheckoutValue` | Total checkout value (App) | SUM | Currency | Total revenue attributed to checkout events in your app. |
 | `tiktokAds.viewContent` | Content views (App) | SUM |  | Number of content view events in your app attributed to your ads. |
-| `tiktokAds.costPerViewContent` | Cost per content view (App) | AVG | Currency | Average spend per content view event in your app: spend ÷ content views. |
+| `tiktokAds.costPerViewContent` | Cost per content view (App) | Calculated: Spend ÷ Content views (App) | Currency | Average spend per content view event in your app: spend ÷ content views. |
 | `tiktokAds.viewContentRate` | Content view rate (App) | AVG | Percentage | Percentage of app installs that resulted in a content view: content views ÷ app installs. |
 | `tiktokAds.totalViewContent` | Total content views (App) | SUM |  | Total number of content view events in your app attributed to your ads. |
-| `tiktokAds.costPerTotalViewContent` | Cost per total content view (App) | AVG | Currency | Average spend per content view in your app: spend ÷ total content views. |
+| `tiktokAds.costPerTotalViewContent` | Cost per total content view (App) | Calculated: Spend ÷ Total content views (App) | Currency | Average spend per content view in your app: spend ÷ total content views. |
 | `tiktokAds.valuePerTotalViewContent` | Value per content view (App) | AVG | Currency | Average value per content view event in your app. |
 | `tiktokAds.totalViewContentValue` | Total content view value (App) | SUM | Currency | Total revenue attributed to content view events in your app. |
 | `tiktokAds.totalCompletePaymentValue` | Total complete payment value | SUM | Currency | Total revenue attributed to complete payment events. |

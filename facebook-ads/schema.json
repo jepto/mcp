@@ -1,7 +1,7 @@
 {
   "source": "facebookAds",
   "name": "Facebook Ads",
-  "schemaVersion": "1.2.6",
+  "schemaVersion": "1.3.1",
   "entities": [
     {
       "name": "insights",
@@ -16,10 +16,10 @@
         },
         {
           "name": "facebookAds.clicks",
-          "label": "Link clicks",
+          "label": "Clicks (all)",
           "kind": "metric",
           "type": "number",
-          "description": "Clicks on links in your ads that go to destinations such as your website, app, or a Meta experience.",
+          "description": "All clicks on your ads, including likes, comments, profile clicks and link clicks.",
           "aggregation": "SUM"
         },
         {
@@ -58,10 +58,10 @@
         },
         {
           "name": "facebookAds.uniqueClicks",
-          "label": "Unique link clicks",
+          "label": "Unique clicks",
           "kind": "metric",
           "type": "number",
-          "description": "The number of people who performed at least one link click. Differs from link clicks when the same person clicks multiple times.",
+          "description": "The number of people who performed at least one click, of any type. Differs from clicks when the same person clicks more than once.",
           "aggregation": "MAX"
         },
         {
@@ -76,21 +76,21 @@
             "precision": 2
           },
           "calculated": true,
-          "formula": "Link clicks ÷ Impressions"
+          "formula": "Clicks (all) ÷ Impressions"
         },
         {
           "name": "facebookAds.uniqueCtr",
           "label": "Unique CTR",
           "kind": "metric",
           "type": "number",
-          "description": "The percentage of people who saw your ad and clicked a link (unique link clicks divided by reach).",
+          "description": "The percentage of people who saw your ad and clicked it (unique clicks divided by reach).",
           "aggregation": "AVG",
           "format": {
             "type": "percentage",
             "precision": 2
           },
           "calculated": true,
-          "formula": "Unique link clicks ÷ Reach"
+          "formula": "Unique clicks ÷ Reach"
         },
         {
           "name": "facebookAds.cpc",
@@ -104,7 +104,7 @@
             "precision": 2
           },
           "calculated": true,
-          "formula": "Amount spent ÷ Link clicks"
+          "formula": "Amount spent ÷ Clicks (all)"
         },
         {
           "name": "facebookAds.cpm",
@@ -122,10 +122,44 @@
         },
         {
           "name": "facebookAds.cpp",
+          "label": "Cost per 1,000 reached",
+          "kind": "metric",
+          "type": "number",
+          "description": "Meta cost per 1,000 accounts reached (amount spent divided by reach, ×1,000). It is not a cost per action or per purchase.",
+          "aggregation": "AVG",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          },
+          "calculated": true,
+          "formula": "(Amount spent ÷ Reach) × 1,000"
+        },
+        {
+          "name": "facebookAds.actions",
+          "label": "Actions",
+          "kind": "metric",
+          "type": "number",
+          "description": "Total number of actions on your ads, summed across all action types (purchases, leads, engagement, and so on).",
+          "aggregation": "SUM"
+        },
+        {
+          "name": "facebookAds.actionValues",
+          "label": "Action value",
+          "kind": "metric",
+          "type": "number",
+          "description": "Total monetary value of all actions on your ads, summed across action types, in your account currency.",
+          "aggregation": "SUM",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "facebookAds.costPerActionType",
           "label": "Cost per action",
           "kind": "metric",
           "type": "number",
-          "description": "Average cost for each action on your ads (spend ÷ actions). Use action breakdowns for purchase-specific costs.",
+          "description": "Blended cost per action (amount spent divided by total actions across all action types).",
           "aggregation": "AVG",
           "format": {
             "type": "currency",
@@ -135,50 +169,18 @@
           "formula": "Amount spent ÷ Actions"
         },
         {
-          "name": "facebookAds.actions",
-          "label": "Actions",
-          "kind": "metric",
-          "type": "number",
-          "description": "Counts of specific action types on your ads (for example purchases, leads, or other standard events), often used with action breakdowns.",
-          "aggregation": "SUM"
-        },
-        {
-          "name": "facebookAds.actionValues",
-          "label": "Action value",
-          "kind": "metric",
-          "type": "number",
-          "description": "The total monetary value reported for actions on your ads, in your account currency.",
-          "aggregation": "SUM",
-          "format": {
-            "type": "currency",
-            "precision": 2
-          }
-        },
-        {
-          "name": "facebookAds.costPerActionType",
-          "label": "Cost per action type",
-          "kind": "metric",
-          "type": "number",
-          "description": "Average cost for each action of a given type when broken down by action type.",
-          "aggregation": "AVG",
-          "format": {
-            "type": "currency",
-            "precision": 2
-          }
-        },
-        {
           "name": "facebookAds.websiteCtr",
           "label": "CTR (all clicks)",
           "kind": "metric",
           "type": "number",
-          "description": "Percentage of impressions that resulted in any click. Matches CTR; based on all clicks, not link clicks only.",
+          "description": "Same as CTR (all): all clicks divided by impressions. It is not a link click rate.",
           "aggregation": "AVG",
           "format": {
             "type": "percentage",
             "precision": 2
           },
           "calculated": true,
-          "formula": "Link clicks ÷ Impressions"
+          "formula": "Clicks (all) ÷ Impressions"
         },
         {
           "name": "facebookAds.reachPerSpend",
@@ -198,7 +200,7 @@
           "description": "Percentage of total clicks that came from unique users: unique clicks ÷ total clicks.",
           "aggregation": "AVG",
           "calculated": true,
-          "formula": "(Unique link clicks ÷ Link clicks) × 100"
+          "formula": "(Unique clicks ÷ Clicks (all)) × 100"
         }
       ],
       "dimensions": [
@@ -334,6 +336,85 @@
           "kind": "dimension",
           "type": "string",
           "description": "Hour of the day the ad was served, aggregated in the advertiser's time zone."
+        },
+        {
+          "name": "facebookAds.campaignStatus",
+          "label": "Campaign status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Current delivery status of the campaign, such as active, paused or with issues. Reflects the state now, not on each day of the report."
+        },
+        {
+          "name": "facebookAds.campaignDailyBudget",
+          "label": "Campaign daily budget",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Daily budget set on the campaign, in your account currency. Empty when the campaign has no daily budget.",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "facebookAds.campaignLifetimeBudget",
+          "label": "Campaign lifetime budget",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Lifetime budget set on the campaign, in your account currency. Empty when the campaign has no lifetime budget.",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "facebookAds.adGroupStatus",
+          "label": "Ad set status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Current delivery status of the ad set, such as active, paused or with issues. Reflects the state now, not on each day of the report."
+        },
+        {
+          "name": "facebookAds.adGroupDailyBudget",
+          "label": "Ad set daily budget",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Daily budget set on the ad set, in your account currency. Empty when the ad set has no daily budget.",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "facebookAds.adGroupLifetimeBudget",
+          "label": "Ad set lifetime budget",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Lifetime budget set on the ad set, in your account currency. Empty when the ad set has no lifetime budget.",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "facebookAds.adStatus",
+          "label": "Ad status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Current delivery status of the ad, such as active, paused or with issues. Reflects the state now, not on each day of the report."
+        },
+        {
+          "name": "facebookAds.adDestinationUrl",
+          "label": "Destination URL",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Website address people land on after clicking the ad, taken from the ad creative. Empty for ads that have no website link."
+        },
+        {
+          "name": "facebookAds.adUrlTags",
+          "label": "URL tags",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Tracking parameters added to the destination URL for this ad. Empty when the ad has no URL tags."
         }
       ]
     }
