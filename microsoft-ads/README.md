@@ -20,7 +20,7 @@ Microsoft Ads is read-only through the MCP: the assistant can query your data bu
 
 ## Fields
 
-126 fields (85 metrics, 41 dimensions), from version 1.0.2 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
+126 fields (85 metrics, 41 dimensions), from version 1.0.3 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
 
 ### Metrics
 
@@ -28,24 +28,24 @@ Microsoft Ads is read-only through the MCP: the assistant can query your data bu
 |---|---|---|---|---|
 | `microsoftAds.impressions` | Impressions | SUM |  | Number of times your ads were shown, including repeat views by the same person. |
 | `microsoftAds.clicks` | Clicks | SUM |  | Number of clicks on your ads during the reporting period. |
-| `microsoftAds.ctr` | CTR | AVG | Percentage | Click-through rate: clicks divided by impressions, shown as a percentage. |
+| `microsoftAds.ctr` | CTR | Calculated: (Clicks ÷ Impressions) × 100 | Percentage | Click-through rate: clicks divided by impressions, shown as a percentage. |
 | `microsoftAds.spend` | Spend | SUM | Currency | Total advertising spend during the reporting period, in your account currency. |
-| `microsoftAds.avgCpc` | Avg. CPC | AVG | Currency | Average cost per click: spend divided by clicks, in account currency. |
-| `microsoftAds.avgCpm` | Avg. CPM | AVG | Currency | Average cost per 1,000 impressions: spend divided by impressions (×1,000), in account currency. |
+| `microsoftAds.avgCpc` | Avg. CPC | Calculated: Spend ÷ Clicks | Currency | Average cost per click: spend divided by clicks, in account currency. |
+| `microsoftAds.avgCpm` | Avg. CPM | Calculated: (Spend ÷ Impressions) × 1,000 | Currency | Average cost per 1,000 impressions: spend divided by impressions (×1,000), in account currency. |
 | `microsoftAds.avgPosition` | Avg. position | AVG |  | Average position of your ad on the search results page during the reporting period. |
 | `microsoftAds.conversions` | Conversions | SUM |  | Number of completed conversion actions you are measuring (e.g. purchases, sign-ups, leads). |
-| `microsoftAds.conversionRate` | Conversion rate | AVG | Percentage | Conversion rate as percentage: (Conversions / Clicks) × 100. |
-| `microsoftAds.costPerConversion` | Cost per conversion | AVG | Currency | Average spend for each conversion: spend divided by the number of conversion events. |
+| `microsoftAds.conversionRate` | Conversion rate | Calculated: (Conversions ÷ Clicks) × 100 | Percentage | Conversion rate as percentage: (Conversions / Clicks) × 100. |
+| `microsoftAds.costPerConversion` | Cost per conversion | Calculated: Spend ÷ Conversions | Currency | Average spend for each conversion: spend divided by the number of conversion events. |
 | `microsoftAds.viewThroughConversions` | View-through conversions | SUM |  | Number of conversions from users who saw your ad but didn't click, then converted within the attribution window. |
 | `microsoftAds.viewThroughConversionsQualified` | View-through conversions (qualified) | SUM |  | Qualified view-through conversions including partial values from external attribution. |
 | `microsoftAds.viewThroughRate` | View-through rate | AVG | Percentage | Percentage of impressions that resulted in a view-through conversion: view-through conversions ÷ impressions. |
 | `microsoftAds.viewThroughRevenue` | View-through revenue | SUM | Currency | Revenue attributed to view-through conversions during the reporting period. |
 | `microsoftAds.conversionValue` | Conversion Value | SUM | Currency | Total conversion value reported for attributed conversion events, in your account currency. Only populated when conversion tracking sends a value. |
-| `microsoftAds.revenueSpendRatio` | ROAS | AVG | Decimal (×) | Return on ad spend: total revenue divided by total advertising spend. |
-| `microsoftAds.revenuePerConversion` | Revenue per conversion | AVG | Currency | Average revenue per conversion: total conversion value ÷ conversions. |
+| `microsoftAds.revenueSpendRatio` | ROAS | Calculated: Conversion Value ÷ Spend | Decimal (×) | Return on ad spend: total revenue divided by total advertising spend. |
+| `microsoftAds.revenuePerConversion` | Revenue per conversion | Calculated: Conversion Value ÷ Conversions | Currency | Average revenue per conversion: total conversion value ÷ conversions. |
 | `microsoftAds.assists` | Assists | SUM |  | Number of times a click on your ad preceded a conversion that was ultimately attributed to a different ad. |
-| `microsoftAds.costPerAssist` | Cost per assist | AVG | Currency | Average spend for each assist: spend divided by the number of assist events. |
-| `microsoftAds.revenuePerAssist` | Revenue per assist | AVG | Currency | Average revenue per assist: total revenue ÷ assists. |
+| `microsoftAds.costPerAssist` | Cost per assist | Calculated: Spend ÷ Assists | Currency | Average spend for each assist: spend divided by the number of assist events. |
+| `microsoftAds.revenuePerAssist` | Revenue per assist | Calculated: Conversion Value ÷ Assists | Currency | Average revenue per assist: total revenue ÷ assists. |
 | `microsoftAds.impressionSharePercent` | Impression share | AVG | Percentage | Percentage of available impressions your ads received: impressions ÷ total eligible impressions. |
 | `microsoftAds.impressionLostToBudgetPercent` | Impression share lost (budget) | AVG | Percentage | Percentage of eligible impressions your ads missed because your budget was too low. |
 | `microsoftAds.impressionLostToRankPercent` | Impression share lost (rank) | AVG | Percentage | Percentage of eligible impressions your ads missed due to poor ad rank. |
@@ -54,9 +54,9 @@ Microsoft Ads is read-only through the MCP: the assistant can query your data bu
 | `microsoftAds.adRelevance` | Ad relevance | SUM |  | Ad relevance score indicating how closely your ad matches user intent: 1=Below Average, 2=Average, 3=Above Average. |
 | `microsoftAds.landingPageExperience` | Landing page experience | SUM |  | Landing page relevance score: 1=Below Average, 2=Average, 3=Above Average. |
 | `microsoftAds.lowQualityClicks` | Low quality clicks | SUM |  | Number of clicks on your ads flagged as low quality (invalid or fraudulent). |
-| `microsoftAds.lowQualityClicksPercent` | Low quality click rate | AVG | Percentage | Percentage of total clicks flagged as low quality: low quality clicks ÷ total clicks. |
+| `microsoftAds.lowQualityClicksPercent` | Low quality click rate | Calculated: (Low quality clicks ÷ Clicks) × 100 | Percentage | Percentage of total clicks flagged as low quality: low quality clicks ÷ total clicks. |
 | `microsoftAds.lowQualityImpressions` | Low quality impressions | SUM |  | Number of impressions flagged as low quality. |
-| `microsoftAds.lowQualityImpressionsPercent` | Low quality impression rate | AVG | Percentage | Percentage of total impressions flagged as low quality: low quality impressions ÷ total impressions. |
+| `microsoftAds.lowQualityImpressionsPercent` | Low quality impression rate | Calculated: (Low quality impressions ÷ Impressions) × 100 | Percentage | Percentage of total impressions flagged as low quality: low quality impressions ÷ total impressions. |
 | `microsoftAds.phoneImpressions` | Phone impressions | SUM |  | Number of times your phone number was displayed with your ad. |
 | `microsoftAds.phoneCalls` | Phone calls | SUM |  | Number of calls made to the phone number displayed in your ad. |
 | `microsoftAds.ptr` | Phone-through rate | SUM |  | Phone-through rate: percentage of phone impressions that resulted in a phone call. |
@@ -68,29 +68,29 @@ Microsoft Ads is read-only through the MCP: the assistant can query your data bu
 | `microsoftAds.exactMatchImpressionSharePercent` | Exact match impression share | AVG | Percentage | Percentage of eligible exact-match impressions your ads received for searches that exactly matched your keywords. |
 | `microsoftAds.conversionsQualified` | Conversions (qualified) | SUM |  | Conversions including partial externally attributed offline conversions. |
 | `microsoftAds.allConversionsQualified` | All conversions (qualified) | SUM |  | All conversions including partial values, regardless of ExcludeFromBidding setting. |
-| `microsoftAds.allConversionRate` | All conversion rate | AVG | Percentage | Percentage of clicks that resulted in any conversion (all types): all conversions ÷ clicks. |
-| `microsoftAds.allCostPerConversion` | All cost per conversion | AVG | Currency | Average spend per all-type conversion: spend ÷ all conversions. |
+| `microsoftAds.allConversionRate` | All conversion rate | Calculated | Percentage | Percentage of clicks that resulted in any conversion (all types): all conversions ÷ clicks. |
+| `microsoftAds.allCostPerConversion` | All cost per conversion | Calculated | Currency | Average spend per all-type conversion: spend ÷ all conversions. |
 | `microsoftAds.allRevenue` | All revenue | SUM | Currency | Total revenue attributed to all conversion types during the reporting period. |
-| `microsoftAds.allReturnOnAdSpend` | All ROAS | AVG | Decimal (×) | Return on ad spend including all conversion types: all revenue ÷ spend. |
-| `microsoftAds.allRevenuePerConversion` | All revenue per conversion | AVG | Currency | Average revenue per all-type conversion: all revenue ÷ all conversions. |
+| `microsoftAds.allReturnOnAdSpend` | All ROAS | Calculated: All revenue ÷ Spend | Decimal (×) | Return on ad spend including all conversion types: all revenue ÷ spend. |
+| `microsoftAds.allRevenuePerConversion` | All revenue per conversion | Calculated | Currency | Average revenue per all-type conversion: all revenue ÷ all conversions. |
 | `microsoftAds.videoViews` | Video views | SUM |  | Number of times your video ad was viewed. |
 | `microsoftAds.videoViewsAt25Percent` | Video views 25% | SUM | Percentage | Number of times your video ad was watched to at least 25% completion. |
 | `microsoftAds.videoViewsAt50Percent` | Video views 50% | SUM | Percentage | Number of times your video ad was watched to at least 50% completion. |
 | `microsoftAds.videoViewsAt75Percent` | Video views 75% | SUM | Percentage | Number of times your video ad was watched to at least 75% completion. |
 | `microsoftAds.completedVideoViews` | Video completions | SUM |  | Number of times your video ad was watched to completion. |
 | `microsoftAds.videoCompletionRate` | Video completion rate | AVG | Percentage | Percentage of video views that were watched to completion: video completions ÷ video views. |
-| `microsoftAds.avgCpv` | Avg. CPV | AVG | Currency | Average cost per video view: spend ÷ video views. |
+| `microsoftAds.avgCpv` | Avg. CPV | Calculated: Spend ÷ Video views | Currency | Average cost per video view: spend ÷ video views. |
 | `microsoftAds.avgWatchTimePerVideoView` | Avg. watch time per view | AVG |  | Average time users spent watching your video ad per view. |
 | `microsoftAds.avgWatchTimePerImpression` | Avg. watch time per impression | AVG |  | Average time users spent watching your video ad per impression. |
 | `microsoftAds.sales` | Sales | SUM |  | Number of sales events attributed to your ads. |
-| `microsoftAds.costPerSale` | Cost per sale | AVG | Currency | Average spend for each sale: spend divided by the number of sale events. |
+| `microsoftAds.costPerSale` | Cost per sale | Calculated: Spend ÷ Sales | Currency | Average spend for each sale: spend divided by the number of sale events. |
 | `microsoftAds.revenuePerSale` | Revenue per sale | AVG | Currency | Average revenue per sale event: total revenue ÷ sales. |
 | `microsoftAds.installs` | Installs | SUM |  | Number of app installs attributed to the ad. |
-| `microsoftAds.costPerInstall` | Cost per install | AVG | Currency | Average spend for each install: spend divided by the number of install events. |
+| `microsoftAds.costPerInstall` | Cost per install | Calculated: Spend ÷ Installs | Currency | Average spend for each install: spend divided by the number of install events. |
 | `microsoftAds.revenuePerInstall` | Revenue per install | AVG | Currency | Average revenue per install: total revenue ÷ installs. |
 | `microsoftAds.appInstalls` | App installs | SUM |  | Number of app installs attributed to your ads. |
 | `microsoftAds.relativeCtr` | Relative CTR | AVG | Percentage | Your CTR compared to the average CTR of all other advertisers on the same websites: your CTR ÷ competitor average CTR. |
-| `microsoftAds.conversionRateByClicksPct` | Conversion rate (by clicks) | Calculated: (Conversions ÷ Clicks) × 100 |  | Conversion rate (%) from clicks; same basis as API ConversionRate, as an explicit calculated measure. For session-based rates, join session data from another source—Microsoft Ads reports do not expose sessions. Calculated in Jepto from other fields in this report using the formula on the metric. |
+| `microsoftAds.conversionRateByClicksPct` | Conversion rate (by clicks) | Calculated: (Conversions ÷ Clicks) × 100 |  | Conversion rate (%) from clicks, on the same basis as the API's ConversionRate. Calculated in Jepto from other fields in this report. Microsoft Ads reports do not include sessions, so session-based rates are not available here. |
 | `microsoftAds.conversionRateByImpressionPct` | Conversion rate (by impressions) | Calculated: (Conversions ÷ Impressions) × 100 |  | Percentage of impressions that resulted in a conversion: conversions ÷ impressions. Calculated in Jepto from other fields in this report using the formula on the metric. |
 | `microsoftAds.allConversionRateByImpressionPct` | All conversion rate (by impressions) | Calculated: (All conversions (qualified) ÷ Impressions) × 100 |  | Percentage of impressions that resulted in any conversion (all types): all conversions ÷ impressions. Calculated in Jepto from other fields in this report using the formula on the metric. |
 | `microsoftAds.revenuePerClick` | Revenue per click | Calculated: Conversion Value ÷ Clicks |  | Average revenue per click: total conversion value ÷ clicks. Calculated in Jepto from other fields in this report using the formula on the metric. |

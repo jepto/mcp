@@ -1,7 +1,7 @@
 {
   "source": "instagramAds",
   "name": "Instagram Ads",
-  "schemaVersion": "1.2.4",
+  "schemaVersion": "1.2.8",
   "entities": [
     {
       "name": "insights",
@@ -16,10 +16,10 @@
         },
         {
           "name": "instagramAds.clicks",
-          "label": "Link clicks",
+          "label": "Clicks (all)",
           "kind": "metric",
           "type": "number",
-          "description": "Clicks on links in your ads that go to destinations such as your website, app, or a Meta experience. This is the primary “clicks” metric in Meta Ads Manager reports.",
+          "description": "All clicks on your ads, as reported by Meta, including likes, comments, profile clicks and link clicks.",
           "aggregation": "SUM"
         },
         {
@@ -48,14 +48,16 @@
           "kind": "metric",
           "type": "number",
           "description": "The average number of times each person saw your ad (impressions divided by reach).",
-          "aggregation": "AVG"
+          "aggregation": "AVG",
+          "calculated": true,
+          "formula": "Impressions ÷ Reach"
         },
         {
           "name": "instagramAds.uniqueClicks",
-          "label": "Unique link clicks",
+          "label": "Unique clicks",
           "kind": "metric",
           "type": "number",
-          "description": "The number of people who performed at least one link click. Differs from link clicks when the same person clicks multiple times.",
+          "description": "The number of people who performed at least one click, of any type. Differs from clicks when the same person clicks more than once.",
           "aggregation": "MAX"
         },
         {
@@ -68,19 +70,23 @@
           "format": {
             "type": "percentage",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Clicks (all) ÷ Impressions"
         },
         {
           "name": "instagramAds.uniqueCtr",
           "label": "Unique CTR",
           "kind": "metric",
           "type": "number",
-          "description": "The percentage of people who saw your ad and clicked a link (unique link clicks divided by reach).",
+          "description": "The percentage of people who saw your ad and clicked it (unique clicks divided by reach).",
           "aggregation": "AVG",
           "format": {
             "type": "percentage",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Unique clicks ÷ Reach"
         },
         {
           "name": "instagramAds.cpc",
@@ -92,7 +98,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Amount spent ÷ Clicks (all)"
         },
         {
           "name": "instagramAds.cpm",
@@ -104,26 +112,30 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "(Amount spent ÷ Impressions) × 1,000"
         },
         {
           "name": "instagramAds.cpp",
-          "label": "Cost per purchase",
+          "label": "Cost per 1,000 accounts reached",
           "kind": "metric",
           "type": "number",
-          "description": "The average cost for each purchase attributed to your ads.",
-          "aggregation": "SUM",
+          "description": "Average cost to reach 1,000 accounts, as reported by Meta. It is not a cost per purchase.",
+          "aggregation": "AVG",
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "(Amount spent ÷ Reach) × 1,000"
         },
         {
           "name": "instagramAds.actions",
           "label": "Actions",
           "kind": "metric",
           "type": "number",
-          "description": "Counts of specific action types on your ads (for example purchases, leads, or other standard events), often used with action breakdowns.",
+          "description": "Total number of actions on your ads, summed across all action types (purchases, leads, engagement, and so on).",
           "aggregation": "SUM"
         },
         {
@@ -131,7 +143,7 @@
           "label": "Action value",
           "kind": "metric",
           "type": "number",
-          "description": "The total monetary value reported for actions on your ads, in your account currency.",
+          "description": "Total monetary value of all actions on your ads, summed across action types, in your account currency.",
           "aggregation": "SUM",
           "format": {
             "type": "currency",
@@ -140,15 +152,17 @@
         },
         {
           "name": "instagramAds.costPerActionType",
-          "label": "Cost per action type",
+          "label": "Cost per action",
           "kind": "metric",
           "type": "number",
-          "description": "Average cost for each action of a given type when broken down by action type.",
+          "description": "Blended cost per action (amount spent divided by total actions across all action types).",
           "aggregation": "AVG",
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Amount spent ÷ Actions"
         },
         {
           "name": "instagramAds.websiteCtr",
@@ -170,7 +184,7 @@
           "description": "Share of clicks from unique users: unique clicks ÷ total clicks.",
           "aggregation": "AVG",
           "calculated": true,
-          "formula": "Unique link clicks ÷ Link clicks"
+          "formula": "Unique clicks ÷ Clicks (all)"
         },
         {
           "name": "instagramAds.reachPerSpend",
@@ -210,7 +224,7 @@
           "description": "Unique click share aggregated across all rows in the dataset (unique clicks ÷ total clicks).",
           "aggregation": "AVG",
           "calculated": true,
-          "formula": "Unique link clicks ÷ Link clicks"
+          "formula": "Unique clicks ÷ Clicks (all)"
         }
       ],
       "dimensions": [

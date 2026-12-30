@@ -1,7 +1,7 @@
 {
   "source": "tiktokAds",
   "name": "TikTok Ads",
-  "schemaVersion": "1.0.2",
+  "schemaVersion": "1.0.3",
   "entities": [
     {
       "name": "analytics",
@@ -47,7 +47,7 @@
           "label": "Results",
           "kind": "metric",
           "type": "number",
-          "description": "Times your ad delivered your selected optimization goal. Not available at campaign level—use ad group or ad breakdowns.",
+          "description": "Times your ad delivered your selected optimization goal. Reported at ad group and ad level, not at campaign level.",
           "aggregation": "SUM"
         },
         {
@@ -68,7 +68,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Conversions"
         },
         {
           "name": "tiktokAds.conversionRate",
@@ -148,7 +150,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Results"
         },
         {
           "name": "tiktokAds.resultRate",
@@ -212,7 +216,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Secondary goal results"
         },
         {
           "name": "tiktokAds.secondaryGoalResultRate",
@@ -244,7 +250,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Clicks"
         },
         {
           "name": "tiktokAds.cpm",
@@ -256,7 +264,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "(Spend ÷ Impressions) × 1,000"
         },
         {
           "name": "tiktokAds.ctr",
@@ -674,7 +684,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Complete payments"
         },
         {
           "name": "tiktokAds.completePaymentRate",
@@ -722,7 +734,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Total landing page views"
         },
         {
           "name": "tiktokAds.landingPageViewRate",
@@ -754,7 +768,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Total page views"
         },
         {
           "name": "tiktokAds.pageviewRate",
@@ -810,7 +826,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Button clicks"
         },
         {
           "name": "tiktokAds.buttonClickRate",
@@ -866,7 +884,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Add to cart"
         },
         {
           "name": "tiktokAds.webEventAddToCartRate",
@@ -922,7 +942,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Initiate checkout"
         },
         {
           "name": "tiktokAds.initiateCheckoutRate",
@@ -978,7 +1000,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Search"
         },
         {
           "name": "tiktokAds.pageEventSearchRate",
@@ -1034,7 +1058,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Order"
         },
         {
           "name": "tiktokAds.onWebOrderRate",
@@ -1090,7 +1116,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Add billing"
         },
         {
           "name": "tiktokAds.addBillingRate",
@@ -1146,7 +1174,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Add to wishlist"
         },
         {
           "name": "tiktokAds.onWebAddToWishlistPerClick",
@@ -1198,7 +1228,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Subscribe"
         },
         {
           "name": "tiktokAds.onWebSubscribePerClick",
@@ -1250,7 +1282,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Form submissions"
         },
         {
           "name": "tiktokAds.formRate",
@@ -1306,7 +1340,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Download starts"
         },
         {
           "name": "tiktokAds.downloadStartRate",
@@ -1362,7 +1398,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Custom events"
         },
         {
           "name": "tiktokAds.customPageEventRate",
@@ -1418,7 +1456,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Browse views"
         },
         {
           "name": "tiktokAds.pageBrowseViewRate",
@@ -1474,7 +1514,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Online consults"
         },
         {
           "name": "tiktokAds.onlineConsultRate",
@@ -1536,7 +1578,9 @@
             "type": "decimal",
             "precision": 2,
             "suffix": "×"
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ User registrations"
         },
         {
           "name": "tiktokAds.userRegistrationRate",
@@ -1595,7 +1639,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Content views"
         },
         {
           "name": "tiktokAds.pageContentViewEventRate",
@@ -1651,7 +1697,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ (Page) Product detail views"
         },
         {
           "name": "tiktokAds.productDetailsPageBrowseRate",
@@ -1763,7 +1811,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ App installs"
         },
         {
           "name": "tiktokAds.registration",
@@ -1789,7 +1839,9 @@
             "type": "decimal",
             "precision": 2,
             "suffix": "×"
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Registrations (App)"
         },
         {
           "name": "tiktokAds.registrationRate",
@@ -1848,7 +1900,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Purchases (App)"
         },
         {
           "name": "tiktokAds.purchaseRate",
@@ -1880,7 +1934,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Total purchases (App)"
         },
         {
           "name": "tiktokAds.valuePerTotalPurchase",
@@ -1937,7 +1993,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Add to cart (App)"
         },
         {
           "name": "tiktokAds.appEventAddToCartRate",
@@ -1969,7 +2027,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Total add to cart (App)"
         },
         {
           "name": "tiktokAds.valuePerTotalAppEventAddToCart",
@@ -2013,7 +2073,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Checkouts (App)"
         },
         {
           "name": "tiktokAds.checkoutRate",
@@ -2045,7 +2107,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Total checkouts (App)"
         },
         {
           "name": "tiktokAds.valuePerCheckout",
@@ -2089,7 +2153,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Content views (App)"
         },
         {
           "name": "tiktokAds.viewContentRate",
@@ -2121,7 +2187,9 @@
           "format": {
             "type": "currency",
             "precision": 2
-          }
+          },
+          "calculated": true,
+          "formula": "Spend ÷ Total content views (App)"
         },
         {
           "name": "tiktokAds.valuePerTotalViewContent",

@@ -1,0 +1,302 @@
+{
+  "source": "googleTagManager",
+  "name": "Google Tag Manager",
+  "schemaVersion": "1.0.4",
+  "entities": [
+    {
+      "name": "containers",
+      "label": "Containers",
+      "description": "Each connected container, with its public ID, platform and the date Jepto last read it.",
+      "metrics": [
+        {
+          "name": "googleTagManager.containers.containerCount",
+          "label": "Containers",
+          "kind": "metric",
+          "type": "number",
+          "description": "Number of distinct Tag Manager containers connected for the selected scope.",
+          "aggregation": "COUNT_DISTINCT"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "googleTagManager.containers.snapshotDate",
+          "label": "Snapshot date",
+          "kind": "dimension",
+          "type": "time",
+          "description": "Date of the latest successful sync of this container from Tag Manager, in UTC. Only the latest snapshot is kept, so this is not the day the container was edited, and older days show no history."
+        },
+        {
+          "name": "googleTagManager.containers.publicId",
+          "label": "Container ID",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Public container identifier in the form GTM-XXXXXX, as shown in the Tag Manager interface."
+        },
+        {
+          "name": "googleTagManager.containers.name",
+          "label": "Container name",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name given to the Tag Manager container for the website or app."
+        },
+        {
+          "name": "googleTagManager.containers.usageContext",
+          "label": "Platform",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Platform the container is installed on, such as web, iOS or Android."
+        },
+        {
+          "name": "googleTagManager.containers.workspaceName",
+          "label": "Workspace name",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name of the Tag Manager workspace the container configuration was read from."
+        },
+        {
+          "name": "googleTagManager.containers.rawJson",
+          "label": "Container definition (JSON)",
+          "kind": "dimension",
+          "type": "string",
+          "description": "The container exactly as Google Tag Manager returns it, as JSON text. Up to 256 KB per row."
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "label": "Tags",
+      "description": "Every tag in the live version and in the Default Workspace draft, with what fires or blocks it. Filter on tag scope to see one or the other.",
+      "metrics": [
+        {
+          "name": "googleTagManager.tags.tagCount",
+          "label": "Tags",
+          "kind": "metric",
+          "type": "number",
+          "description": "Number of distinct tags in the selected containers.",
+          "aggregation": "COUNT_DISTINCT"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "googleTagManager.tags.tagId",
+          "label": "Tag ID",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Identifier of the tag inside its Tag Manager container."
+        },
+        {
+          "name": "googleTagManager.tags.name",
+          "label": "Tag name",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name of the tag as it appears in the Tag Manager workspace."
+        },
+        {
+          "name": "googleTagManager.tags.type",
+          "label": "Tag type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Kind of tag, such as a Google Analytics, Google Ads or custom HTML tag."
+        },
+        {
+          "name": "googleTagManager.tags.paused",
+          "label": "Paused",
+          "kind": "dimension",
+          "type": "boolean",
+          "description": "Whether the tag is paused in this row's scope: the workspace draft (scope workspace) or the live version (scope live). A paused tag does not fire, even when its triggers match."
+        },
+        {
+          "name": "googleTagManager.tags.scope",
+          "label": "Tag scope",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the tag belongs to the live container version or to the draft workspace."
+        },
+        {
+          "name": "googleTagManager.tags.html",
+          "label": "Custom HTML",
+          "kind": "dimension",
+          "type": "string",
+          "description": "The body of a Custom HTML tag (type html): scripts and pixel IDs. Empty for other tag types. Full text, as Google Tag Manager returns it."
+        },
+        {
+          "name": "googleTagManager.tags.firingTriggerIds",
+          "label": "Firing trigger IDs",
+          "kind": "dimension",
+          "type": "string",
+          "description": "IDs of the triggers that fire this tag, in the same container and scope. Filter with equals and one trigger ID to find the tags that use it."
+        },
+        {
+          "name": "googleTagManager.tags.blockingTriggerIds",
+          "label": "Blocking trigger IDs",
+          "kind": "dimension",
+          "type": "string",
+          "description": "IDs of the triggers that stop this tag from firing, in the same container and scope. Filter with equals and one trigger ID to find the tags it blocks."
+        },
+        {
+          "name": "googleTagManager.tags.rawJson",
+          "label": "Tag definition (JSON)",
+          "kind": "dimension",
+          "type": "string",
+          "description": "The full tag as Google Tag Manager returns it: parameters (including custom HTML and pixel IDs), firing and blocking triggers, consent settings and folder. JSON text, up to 256 KB per row."
+        }
+      ]
+    },
+    {
+      "name": "triggers",
+      "label": "Triggers",
+      "description": "Every trigger in the live version and in the Default Workspace draft.",
+      "metrics": [
+        {
+          "name": "googleTagManager.triggers.triggerCount",
+          "label": "Triggers",
+          "kind": "metric",
+          "type": "number",
+          "description": "Number of distinct triggers in the selected containers.",
+          "aggregation": "COUNT_DISTINCT"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "googleTagManager.triggers.triggerId",
+          "label": "Trigger ID",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Identifier of the trigger inside its Tag Manager container."
+        },
+        {
+          "name": "googleTagManager.triggers.name",
+          "label": "Trigger name",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name of the trigger as it appears in the Tag Manager workspace."
+        },
+        {
+          "name": "googleTagManager.triggers.type",
+          "label": "Trigger type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Kind of trigger that decides when tags fire, such as page view, click or custom event."
+        },
+        {
+          "name": "googleTagManager.triggers.scope",
+          "label": "Trigger scope",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the trigger belongs to the live container version or to the draft workspace."
+        },
+        {
+          "name": "googleTagManager.triggers.rawJson",
+          "label": "Trigger definition (JSON)",
+          "kind": "dimension",
+          "type": "string",
+          "description": "The full trigger as Google Tag Manager returns it: type, filter conditions (including negate flags) and folder. JSON text, up to 256 KB per row."
+        }
+      ]
+    },
+    {
+      "name": "variables",
+      "label": "Variables",
+      "description": "Every variable in the live version and in the Default Workspace draft.",
+      "metrics": [
+        {
+          "name": "googleTagManager.variables.variableCount",
+          "label": "Variables",
+          "kind": "metric",
+          "type": "number",
+          "description": "Number of distinct variables in the selected containers.",
+          "aggregation": "COUNT_DISTINCT"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "googleTagManager.variables.variableId",
+          "label": "Variable ID",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Identifier of the variable inside its Tag Manager container."
+        },
+        {
+          "name": "googleTagManager.variables.name",
+          "label": "Variable name",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name of the variable as it appears in the Tag Manager workspace."
+        },
+        {
+          "name": "googleTagManager.variables.type",
+          "label": "Variable type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Kind of variable, such as a data layer value, a constant or a lookup table."
+        },
+        {
+          "name": "googleTagManager.variables.scope",
+          "label": "Variable scope",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the variable belongs to the live container version or to the draft workspace."
+        },
+        {
+          "name": "googleTagManager.variables.rawJson",
+          "label": "Variable definition (JSON)",
+          "kind": "dimension",
+          "type": "string",
+          "description": "The full variable as Google Tag Manager returns it: type and parameters. JSON text, up to 256 KB per row."
+        }
+      ]
+    },
+    {
+      "name": "versions",
+      "label": "Versions",
+      "description": "Published container versions and which one is live. Older versions have a header only, not the tags they contained.",
+      "metrics": [
+        {
+          "name": "googleTagManager.versions.versionCount",
+          "label": "Versions",
+          "kind": "metric",
+          "type": "number",
+          "description": "Number of distinct published container versions in the selected containers.",
+          "aggregation": "COUNT_DISTINCT"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "googleTagManager.versions.containerVersionId",
+          "label": "Version ID",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Identifier of the published container version."
+        },
+        {
+          "name": "googleTagManager.versions.name",
+          "label": "Version name",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name given to the published container version."
+        },
+        {
+          "name": "googleTagManager.versions.description",
+          "label": "Version notes",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Notes written when the container version was published."
+        },
+        {
+          "name": "googleTagManager.versions.isLive",
+          "label": "Live",
+          "kind": "dimension",
+          "type": "boolean",
+          "description": "Whether this container version is the one currently serving the site."
+        },
+        {
+          "name": "googleTagManager.versions.rawJson",
+          "label": "Version header (JSON)",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Version header from Tag Manager: name, counts and flags. It does not hold the tags, triggers or variables. JSON text."
+        }
+      ]
+    }
+  ]
+}

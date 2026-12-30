@@ -20,32 +20,32 @@ Instagram Ads is read-only through the MCP: the assistant can query your data bu
 
 ## Fields
 
-38 fields (20 metrics, 18 dimensions), from version 1.2.4 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
+38 fields (20 metrics, 18 dimensions), from version 1.2.8 of the Jepto data model. `schema.json` in this folder has the same list in machine-readable form.
 
 ### Metrics
 
 | Field | Label | Aggregation | Format | Description |
 |---|---|---|---|---|
 | `instagramAds.impressions` | Impressions | SUM |  | The number of times your ads were on screen, including when the same person saw your ad more than once. |
-| `instagramAds.clicks` | Link clicks | SUM |  | Clicks on links in your ads that go to destinations such as your website, app, or a Meta experience. This is the primary “clicks” metric in Meta Ads Manager reports. |
+| `instagramAds.clicks` | Clicks (all) | SUM |  | All clicks on your ads, as reported by Meta, including likes, comments, profile clicks and link clicks. |
 | `instagramAds.spend` | Amount spent | SUM | Currency | Estimated total amount spent on your ads during the reporting period, in your account currency. |
 | `instagramAds.reach` | Reach | MAX |  | The number of people who saw your ads at least once. Reach is an estimated metric. |
-| `instagramAds.frequency` | Frequency | AVG |  | The average number of times each person saw your ad (impressions divided by reach). |
-| `instagramAds.uniqueClicks` | Unique link clicks | MAX |  | The number of people who performed at least one link click. Differs from link clicks when the same person clicks multiple times. |
-| `instagramAds.ctr` | CTR (all) | AVG | Percentage | The percentage of impressions that received any click type (all clicks divided by impressions). |
-| `instagramAds.uniqueCtr` | Unique CTR | AVG | Percentage | The percentage of people who saw your ad and clicked a link (unique link clicks divided by reach). |
-| `instagramAds.cpc` | CPC (all) | AVG | Currency | The average cost for each click of any type (amount spent divided by all clicks). |
-| `instagramAds.cpm` | CPM | AVG | Currency | The average cost per 1,000 impressions (amount spent divided by impressions, ×1,000). |
-| `instagramAds.cpp` | Cost per purchase | SUM | Currency | The average cost for each purchase attributed to your ads. |
-| `instagramAds.actions` | Actions | SUM |  | Counts of specific action types on your ads (for example purchases, leads, or other standard events), often used with action breakdowns. |
-| `instagramAds.actionValues` | Action value | SUM | Currency | The total monetary value reported for actions on your ads, in your account currency. |
-| `instagramAds.costPerActionType` | Cost per action type | AVG | Currency | Average cost for each action of a given type when broken down by action type. |
+| `instagramAds.frequency` | Frequency | Calculated: Impressions ÷ Reach |  | The average number of times each person saw your ad (impressions divided by reach). |
+| `instagramAds.uniqueClicks` | Unique clicks | MAX |  | The number of people who performed at least one click, of any type. Differs from clicks when the same person clicks more than once. |
+| `instagramAds.ctr` | CTR (all) | Calculated: Clicks (all) ÷ Impressions | Percentage | The percentage of impressions that received any click type (all clicks divided by impressions). |
+| `instagramAds.uniqueCtr` | Unique CTR | Calculated: Unique clicks ÷ Reach | Percentage | The percentage of people who saw your ad and clicked it (unique clicks divided by reach). |
+| `instagramAds.cpc` | CPC (all) | Calculated: Amount spent ÷ Clicks (all) | Currency | The average cost for each click of any type (amount spent divided by all clicks). |
+| `instagramAds.cpm` | CPM | Calculated: (Amount spent ÷ Impressions) × 1,000 | Currency | The average cost per 1,000 impressions (amount spent divided by impressions, ×1,000). |
+| `instagramAds.cpp` | Cost per 1,000 accounts reached | Calculated: (Amount spent ÷ Reach) × 1,000 | Currency | Average cost to reach 1,000 accounts, as reported by Meta. It is not a cost per purchase. |
+| `instagramAds.actions` | Actions | SUM |  | Total number of actions on your ads, summed across all action types (purchases, leads, engagement, and so on). |
+| `instagramAds.actionValues` | Action value | SUM | Currency | Total monetary value of all actions on your ads, summed across action types, in your account currency. |
+| `instagramAds.costPerActionType` | Cost per action | Calculated: Amount spent ÷ Actions | Currency | Blended cost per action (amount spent divided by total actions across all action types). |
 | `instagramAds.websiteCtr` | Website CTR | AVG | Percentage | The percentage of impressions that resulted in a link click to your website. |
-| `instagramAds.uniqueClickShare` | Unique click share | Calculated: Unique link clicks ÷ Link clicks |  | Share of clicks from unique users: unique clicks ÷ total clicks. |
+| `instagramAds.uniqueClickShare` | Unique click share | Calculated: Unique clicks ÷ Clicks (all) |  | Share of clicks from unique users: unique clicks ÷ total clicks. |
 | `instagramAds.reachPerSpend` | Reach per spend | Calculated: Reach ÷ Amount spent |  | Number of unique people reached per dollar of spend. |
 | `instagramAds.uniqueToAllCtrRatio` | Unique to all CTR ratio | Calculated: Unique CTR ÷ CTR (all) |  | Ratio of unique CTR to all-click CTR: unique CTR ÷ CTR. Indicates how much of your click traffic comes from distinct individuals. Calculated in Jepto from other fields in this report using the formula on the metric. |
 | `instagramAds.uniqueClickSharePercent` | Unique click share % | Calculated: Unique click share × 100 |  | Percentage of total clicks that came from unique users. |
-| `instagramAds.aggregatedUniqueClickShare` | Aggregated unique click share | Calculated: Unique link clicks ÷ Link clicks |  | Unique click share aggregated across all rows in the dataset (unique clicks ÷ total clicks). |
+| `instagramAds.aggregatedUniqueClickShare` | Aggregated unique click share | Calculated: Unique clicks ÷ Clicks (all) |  | Unique click share aggregated across all rows in the dataset (unique clicks ÷ total clicks). |
 
 ### Dimensions
 

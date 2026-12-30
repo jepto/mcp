@@ -46,7 +46,7 @@ Sales and purchase invoices with totals, amounts due, status and dates.
 | `xero.invoices.contactId` | Contact ID | string | Xero contact linked to this invoice. |
 | `xero.invoices.contactName` | Contact name | string | Name of the customer or supplier on the invoice. |
 | `xero.invoices.type` | Invoice type | string | Whether the document is an accounts receivable or accounts payable invoice. |
-| `xero.invoices.status` | Status | string | Current workflow status of the invoice in Xero. Jepto syncs all statuses including DRAFT, VOIDED, and DELETED — filter before reporting totals. |
+| `xero.invoices.status` | Status | string | Current workflow status of the invoice in Xero. Includes every synced status, such as DRAFT, VOIDED and DELETED. |
 | `xero.invoices.date` | Invoice date | time | Issue date of the invoice used for reporting periods. |
 | `xero.invoices.dueDate` | Due date | time | Date payment is due on the invoice. |
 | `xero.invoices.currencyCode` | Currency | string | Currency code for invoice amounts. |
@@ -65,7 +65,7 @@ Line items with quantity, unit amount, tax and account code.
 |---|---|---|---|---|
 | `xero.invoice_lines.quantity` | Quantity | SUM |  | Sum of quantities across invoice line items. |
 | `xero.invoice_lines.unitAmount` | Unit amount | SUM | Currency | Sum of unit prices before tax on line items. |
-| `xero.invoice_lines.lineAmount` | Line amount | SUM | Currency | Gross line amount from Xero. Not P&L-grade on its own — use lineAmountNet for expense/revenue analysis. |
+| `xero.invoice_lines.lineAmount` | Line amount | SUM | Currency | Gross line amount from Xero. The net amount is in lineAmountNet. |
 | `xero.invoice_lines.taxAmount` | Tax amount | SUM | Currency | Tax component on invoice line items. |
 | `xero.invoice_lines.lineCount` | Line items | COUNT_DISTINCT |  | Number of distinct invoice line items. |
 | `xero.invoice_lines.lineAmountNet` | Line amount (net) | Calculated: Line amount − Tax amount | Currency | Tax-exclusive line amount: line amount minus tax amount. |

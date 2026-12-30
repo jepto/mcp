@@ -1,11 +1,11 @@
 ---
 name: jepto
-description: Use when the user asks about marketing or advertising performance, Jepto clients, KPIs or budgets, or data from Google Ads, GA4, Search Console, Meta Ads, Google Business Profile or other sources connected to Jepto.
+description: Use when the user asks about marketing or advertising performance, Jepto clients, KPIs or budgets, or data from Google Ads, GA4, Search Console, Google Tag Manager, Meta Ads, Google Business Profile or other sources connected to Jepto.
 ---
 
 # Jepto
 
-The `jepto` MCP server gives you live marketing data from the user's Jepto account: Google Ads, Google Analytics 4, Search Console, Meta Ads, Microsoft Ads, LinkedIn Ads, TikTok Ads, Google Business Profile, Xero and more. It also reads and manages the account's KPIs and budgets, and builds and edits Jepto reports.
+The `jepto` MCP server gives you live marketing data from the user's Jepto account: Google Ads, Google Analytics 4, Search Console, Google Tag Manager, Meta Ads, Microsoft Ads, LinkedIn Ads, TikTok Ads, Google Business Profile, Xero and more. It also reads and manages the account's KPIs and budgets, and builds and edits Jepto reports.
 
 ## Signing in
 
@@ -35,7 +35,7 @@ Aim for 3 to 6 cards per tab, pairing number cards with trend or breakdown chart
 
 ## Making changes
 
-KPI, budget and platform action tools that change data return a preview first. Nothing is saved in Jepto or changed in an ad platform until the user confirms. Show the user the preview and wait for their confirmation; don't confirm on their behalf.
+KPI, budget and platform action tools that change data return a preview first. Nothing is saved in Jepto or changed in a connected platform until the user confirms. Show the user the preview and wait for their confirmation; don't confirm on their behalf.
 
 ## Links
 

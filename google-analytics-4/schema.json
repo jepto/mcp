@@ -1,7 +1,7 @@
 {
   "source": "googleAnalytics4",
   "name": "Google Analytics 4",
-  "schemaVersion": "1.1.2",
+  "schemaVersion": "1.2.0",
   "entities": [
     {
       "name": "run_report",
@@ -146,7 +146,17 @@
           "kind": "metric",
           "type": "number",
           "description": "Average number of transactions per user who made a purchase.",
-          "aggregation": "AVG"
+          "aggregation": "AVG",
+          "calculated": true,
+          "formula": "Transactions ÷ Total purchasers"
+        },
+        {
+          "name": "googleAnalytics4.totalPurchasers",
+          "label": "Total purchasers",
+          "kind": "metric",
+          "type": "number",
+          "description": "Number of users who made at least one purchase.",
+          "aggregation": "MAX"
         },
         {
           "name": "googleAnalytics4.averagePurchaseRevenue",
@@ -174,7 +184,7 @@
             "precision": 2
           },
           "calculated": true,
-          "formula": "Transactions ÷ Active users"
+          "formula": "Total purchasers ÷ Active users"
         },
         {
           "name": "googleAnalytics4.conversions",
@@ -414,6 +424,13 @@
           "kind": "dimension",
           "type": "string",
           "description": "Desktop, mobile, or tablet."
+        },
+        {
+          "name": "googleAnalytics4.newVsReturning",
+          "label": "New / returning",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the user is new or returning during the period."
         },
         {
           "name": "googleAnalytics4.platform",

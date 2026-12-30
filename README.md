@@ -1,6 +1,6 @@
 # Jepto MCP: Google Ads, GA4 and Meta Ads MCP server for Claude, ChatGPT and Cursor
 
-Your Google Ads, Google Analytics 4 (GA4), Search Console, Meta Ads, Microsoft Ads, LinkedIn Ads, TikTok Ads, X Ads, Google Business Profile and Xero data in Claude, ChatGPT, Cursor, Gemini CLI, Antigravity, VS Code and any other app that supports MCP (Model Context Protocol). Ask about campaigns, KPIs, budgets and clients in plain English, get answers from your live data, and build full Jepto reports without leaving the chat.
+Your Google Ads, Google Analytics 4 (GA4), Search Console, Google Tag Manager, Meta Ads, Microsoft Ads, LinkedIn Ads, TikTok Ads, X Ads, Google Business Profile and Xero data in Claude, ChatGPT, Cursor, Gemini CLI, Antigravity, VS Code and any other app that supports MCP (Model Context Protocol). Ask about campaigns, KPIs, budgets and clients in plain English, get answers from your live data, and build full Jepto reports without leaving the chat.
 
 ```
 https://mcp.jepto.com
@@ -127,6 +127,7 @@ You don't need to name tools. Ask a question and the assistant picks the right o
 - "Create a CPA KPI for Homer's Donuts: under $50, monthly."
 - "Create a budget for Homer's Donuts: $1,500 over 65 days, all Google Ads campaigns."
 - "Pause the brand campaign in Homer's Donuts' Google Ads account."
+- "Pause the old Meta Pixel tag in Homer's Donuts' Tag Manager container."
 
 ## Example questions by platform
 
@@ -135,6 +136,12 @@ You don't need to name tools. Ask a question and the assistant picks the right o
 - "Show me queries where my average position is between 5 and 15 and impressions are over 1,000 in the last 90 days."
 - "Which pages lost the most clicks this month compared with last month?"
 - "Break down clicks and CTR by device and country for the last 28 days."
+
+### Google Tag Manager
+
+- "Which live tags send Google Ads conversions, and what fires each one?"
+- "What's different between the live version and the workspace draft?"
+- "Which tags are paused, and which triggers aren't used by any tag?"
 
 ### Google Analytics 4 (GA4)
 
@@ -167,7 +174,7 @@ You don't need to name tools. Ask a question and the assistant picks the right o
 
 ## Tools
 
-Read tools return data and never change anything. KPI, budget and platform action tools return a preview first, and nothing is saved in Jepto or changed in an ad platform until you confirm it in the chat. Pending confirmations expire after about 10 minutes. Report, memory and custom field tools save their changes straight away, so you can watch the report take shape in Jepto. Every report change is kept in Change History, so you can restore an earlier version.
+Read tools return data and never change anything. KPI, budget and platform action tools return a preview first, and nothing is saved in Jepto or changed in a connected platform until you confirm it in the chat. Pending confirmations expire after about 10 minutes. Report, memory and custom field tools save their changes straight away, so you can watch the report take shape in Jepto. Every report change is kept in Change History, so you can restore an earlier version.
 
 The server has 54 tools.
 
@@ -231,10 +238,16 @@ Page, card and report updates check the latest saved version, so the assistant n
 
 ### Platform actions
 
-Today the catalog has two Google Ads actions. Both are medium risk and reversible:
+Today the catalog has six actions, in Google Ads and Google Tag Manager. Each one shows a preview and waits for you to confirm.
 
-- `googleAdsPauseCampaign`: pauses campaigns. Ad delivery stops immediately.
-- `googleAdsEnableCampaign`: re-enables paused campaigns. Ad delivery resumes immediately.
+| Action | What it does | Risk | Reversible |
+|---|---|---|---|
+| `googleAdsPauseCampaign` | Pauses campaigns. Ad delivery stops immediately. | Medium | Yes |
+| `googleAdsEnableCampaign` | Re-enables paused campaigns. Ad delivery resumes immediately. | Medium | Yes |
+| `googleTagManagerPauseTag` | Pauses a tag in the workspace. Your website doesn't change until a version is published. | Low | Yes |
+| `googleTagManagerUnpauseTag` | Unpauses a tag in the workspace. Your website doesn't change until a version is published. | Low | Yes |
+| `googleTagManagerCreateVersion` | Creates a container version from everything waiting in the workspace. It isn't live until it's published. | Medium | No |
+| `googleTagManagerPublishVersion` | Publishes a version, which makes it live on your website immediately. To roll back, publish an earlier version in Tag Manager. | High | No |
 
 More actions will be added. `actions_list` always shows what's available.
 
@@ -248,6 +261,7 @@ The MCP sees the sources connected in your Jepto account:
 
 - **Advertising:** Google Ads, Facebook Ads, Instagram Ads, Microsoft Ads, LinkedIn Ads, TikTok Ads, X (Twitter) Ads
 - **Analytics and search:** Google Analytics 4, Google Search Console
+- **Tag management:** Google Tag Manager
 - **Local:** Google Business Profile
 - **Ecommerce:** Shopify (beta)
 - **Finance:** Xero
@@ -259,18 +273,19 @@ Each source has its own page with example questions and every metric and dimensi
 <!-- sources:start -->
 | Data source | Metrics | Dimensions | Field reference |
 |---|---|---|---|
-| Google Ads | 19 | 69 | [google-ads/](google-ads/) |
-| Google Analytics 4 | 31 | 29 | [google-analytics-4/](google-analytics-4/) |
+| Google Ads | 24 | 135 | [google-ads/](google-ads/) |
+| Google Analytics 4 | 32 | 30 | [google-analytics-4/](google-analytics-4/) |
 | Google Search Console | 4 | 6 | [google-search-console/](google-search-console/) |
-| Google Business Profile | 30 | 70 | [google-business-profile/](google-business-profile/) |
-| Facebook Ads | 17 | 19 | [facebook-ads/](facebook-ads/) |
+| Google Tag Manager | 5 | 30 | [google-tag-manager/](google-tag-manager/) |
+| Google Business Profile | 30 | 80 | [google-business-profile/](google-business-profile/) |
+| Facebook Ads | 17 | 28 | [facebook-ads/](facebook-ads/) |
 | Instagram Ads | 20 | 18 | [instagram-ads/](instagram-ads/) |
 | LinkedIn Ads | 96 | 25 | [linkedin-ads/](linkedin-ads/) |
 | Microsoft Ads | 85 | 41 | [microsoft-ads/](microsoft-ads/) |
 | TikTok Ads | 203 | 55 | [tiktok-ads/](tiktok-ads/) |
 | X Ads | 3 | 3 | [x-ads/](x-ads/) |
 | Xero | 20 | 55 | [xero/](xero/) |
-| AI Visibility | 50 | 87 | [ai-visibility/](ai-visibility/) |
+| AI Visibility | 53 | 108 | [ai-visibility/](ai-visibility/) |
 <!-- sources:end -->
 
 Signing in to the MCP doesn't connect new platforms. [Connect a data source](https://www.jepto.com/help/connect-a-data-source) in Jepto first.

@@ -1,7 +1,7 @@
 {
   "source": "googleAds",
   "name": "Google Ads",
-  "schemaVersion": "1.4.3",
+  "schemaVersion": "1.11.0",
   "entities": [
     {
       "name": "google_ads_search",
@@ -232,6 +232,56 @@
             "type": "percentage",
             "precision": 2
           }
+        },
+        {
+          "name": "googleAds.allConversions",
+          "label": "All conv.",
+          "kind": "metric",
+          "type": "number",
+          "description": "Every conversion counted, including actions not set as primary. The Conversions column counts primary actions only.",
+          "aggregation": "SUM"
+        },
+        {
+          "name": "googleAds.allConversionsValue",
+          "label": "All conv. value",
+          "kind": "metric",
+          "type": "number",
+          "description": "Value of every conversion counted, including actions not set as primary.",
+          "aggregation": "SUM",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "googleAds.phoneCalls",
+          "label": "Phone calls",
+          "kind": "metric",
+          "type": "number",
+          "description": "Calls people made by tapping or dialling the phone number shown on your ads and call assets. Not available by search term, keyword, device, hour or conversion action.",
+          "aggregation": "SUM"
+        },
+        {
+          "name": "googleAds.phoneImpressions",
+          "label": "Phone impr.",
+          "kind": "metric",
+          "type": "number",
+          "description": "Times the phone number on your ads and call assets was shown. Not available by search term, keyword, device, hour or conversion action.",
+          "aggregation": "SUM"
+        },
+        {
+          "name": "googleAds.phoneThroughRate",
+          "label": "PTR",
+          "kind": "metric",
+          "type": "number",
+          "description": "Phone-through rate: phone calls divided by the times your phone number was shown, as a percentage.",
+          "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2
+          },
+          "calculated": true,
+          "formula": "Phone calls ÷ Phone impr."
         }
       ],
       "dimensions": [
@@ -384,10 +434,10 @@
         },
         {
           "name": "googleAds.biddingStrategyType",
-          "label": "Bidding strategy type",
+          "label": "Portfolio bid strategy type",
           "kind": "dimension",
           "type": "string",
-          "description": "Type of bid strategy used (e.g. Target CPA, Maximize Conversions, Manual CPC)."
+          "description": "Type of the portfolio bid strategy, from the account's shared bid strategies. Empty or no rows when campaigns use their own strategy. For each campaign's strategy, see Bid strategy type (campaignBiddingStrategyType)."
         },
         {
           "name": "googleAds.adGroupId",
@@ -472,6 +522,13 @@
           "kind": "dimension",
           "type": "string",
           "description": "Current delivery status of the ad (enabled, paused, or removed)."
+        },
+        {
+          "name": "googleAds.adFinalUrls",
+          "label": "Final URLs",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Landing page addresses set on the ad. When the ad has more than one, they are listed separated by semicolons."
         },
         {
           "name": "googleAds.adId",
@@ -646,14 +703,14 @@
           "label": "Age range",
           "kind": "dimension",
           "type": "string",
-          "description": "Age range of users targeted or who saw your ads (e.g. 18–24, 25–34)."
+          "description": "Age range of users targeted or who saw your ads (e.g. 18–24, 25–34). Search, Display and Video campaigns only; Performance Max has no age or gender report. Show age and gender in separate tables."
         },
         {
           "name": "googleAds.genderType",
           "label": "Gender",
           "kind": "dimension",
           "type": "string",
-          "description": "Gender of users targeted or who saw your ads."
+          "description": "Gender of users targeted or who saw your ads. Search, Display and Video campaigns only; Performance Max has no age or gender report. Show age and gender in separate tables."
         },
         {
           "name": "googleAds.countryCriterionId",
@@ -717,6 +774,489 @@
           "kind": "dimension",
           "type": "string",
           "description": "Time zone configured for the Google Ads account."
+        },
+        {
+          "name": "googleAds.conversionActionName",
+          "label": "Conversion action",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name of the conversion action that recorded the conversion. Only works with conversion columns, not with clicks, impressions or cost."
+        },
+        {
+          "name": "googleAds.conversionActionCategory",
+          "label": "Conversion category",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Category of the conversion action, such as purchase, lead or phone call. Only works with conversion columns."
+        },
+        {
+          "name": "googleAds.campaignBiddingStrategyType",
+          "label": "Bid strategy type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Bid strategy the campaign uses, such as Target CPA, Maximize conversions or Manual CPC. Set for both standard and portfolio strategies."
+        },
+        {
+          "name": "googleAds.campaignTargetCpa",
+          "label": "Target CPA",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Target cost per conversion set on a Target CPA campaign, in the account currency. Empty for portfolio strategies. Set only on Target CPA campaigns; for Maximize conversions use Target CPA (Maximize conversions), for portfolio strategies use Portfolio target CPA.",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "googleAds.campaignMaxConversionsTargetCpa",
+          "label": "Target CPA (Maximize conversions)",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Optional target cost per conversion set on a Maximize conversions campaign, in the account currency.",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "googleAds.campaignTargetRoas",
+          "label": "Target ROAS",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Target return on ad spend set on a Target ROAS campaign: conversion value divided by cost (3.5 means 350%)."
+        },
+        {
+          "name": "googleAds.campaignMaxConversionValueTargetRoas",
+          "label": "Target ROAS (Maximize conversion value)",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Optional target return on ad spend set on a Maximize conversion value campaign: conversion value divided by cost."
+        },
+        {
+          "name": "googleAds.campaignTargetImpressionShareLocation",
+          "label": "Target impression share location",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Where on the results page a Target impression share campaign aims to show: anywhere, top or absolute top."
+        },
+        {
+          "name": "googleAds.campaignTargetImpressionShareFraction",
+          "label": "Target impression share",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Share of eligible auctions a Target impression share campaign aims to appear in. Shown as a percentage.",
+          "format": {
+            "type": "percentage",
+            "precision": 2
+          }
+        },
+        {
+          "name": "googleAds.campaignTargetImpressionShareMaxCpc",
+          "label": "Max. CPC bid limit",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Highest cost per click a Target impression share campaign may bid, in the account currency.",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "googleAds.biddingStrategyTargetCpa",
+          "label": "Portfolio target CPA",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Target cost per conversion set on a portfolio Target CPA strategy, in the account currency.",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "googleAds.biddingStrategyMaxConversionsTargetCpa",
+          "label": "Portfolio target CPA (Maximize conversions)",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Target cost per conversion set on a portfolio Maximize conversions strategy, in the account currency.",
+          "format": {
+            "type": "currency",
+            "precision": 2
+          }
+        },
+        {
+          "name": "googleAds.biddingStrategyMaxConversionValueTargetRoas",
+          "label": "Portfolio target ROAS (Maximize conversion value)",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Target return on ad spend set on a portfolio Maximize conversion value strategy: conversion value divided by cost."
+        },
+        {
+          "name": "googleAds.accessibleBiddingStrategyName",
+          "label": "Bid strategy name (incl. manager-owned)",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name of the bid strategy the campaign uses, including portfolio strategies owned by the manager account."
+        },
+        {
+          "name": "googleAds.accessibleBiddingStrategyType",
+          "label": "Portfolio bid strategy type (incl. manager-owned)",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Type of the bid strategy the campaign uses, including portfolio strategies owned by the manager account."
+        },
+        {
+          "name": "googleAds.biddingStrategyTargetRoas",
+          "label": "Portfolio target ROAS",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Target return on ad spend set on a portfolio Target ROAS strategy: conversion value divided by cost."
+        },
+        {
+          "name": "googleAds.campaignCriterionKeywordText",
+          "label": "Campaign keyword",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Keyword text set at campaign level. Campaign-level keywords are negative keywords that block the whole campaign."
+        },
+        {
+          "name": "googleAds.campaignCriterionKeywordMatchType",
+          "label": "Campaign keyword match type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Match type of a campaign-level keyword: broad, phrase or exact."
+        },
+        {
+          "name": "googleAds.sharedSetId",
+          "label": "Shared list ID",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Unique ID of a shared list, such as a negative keyword list."
+        },
+        {
+          "name": "googleAds.sharedSetName",
+          "label": "Shared list name",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name of a shared list in the shared library, such as a negative keyword list or placement exclusion list."
+        },
+        {
+          "name": "googleAds.sharedSetType",
+          "label": "Shared list type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "What the shared list holds, such as negative keywords or negative placements."
+        },
+        {
+          "name": "googleAds.sharedSetStatus",
+          "label": "Shared list status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the shared list is enabled or removed."
+        },
+        {
+          "name": "googleAds.sharedSetMemberCount",
+          "label": "Shared list size",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Number of keywords or placements in the shared list."
+        },
+        {
+          "name": "googleAds.sharedSetReferenceCount",
+          "label": "Campaigns using list",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Number of campaigns the shared list is applied to."
+        },
+        {
+          "name": "googleAds.sharedCriterionKeywordText",
+          "label": "Shared list keyword",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Keyword text inside a shared negative keyword list."
+        },
+        {
+          "name": "googleAds.sharedCriterionKeywordMatchType",
+          "label": "Shared list keyword match type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Match type of a keyword in a shared negative keyword list."
+        },
+        {
+          "name": "googleAds.sharedCriterionType",
+          "label": "Shared list item type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Kind of item in the shared list, such as keyword or placement."
+        },
+        {
+          "name": "googleAds.campaignSharedSetStatus",
+          "label": "Shared list link status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the shared list is currently applied to the campaign."
+        },
+        {
+          "name": "googleAds.customerAssetFieldType",
+          "label": "Account asset type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Type of asset linked at account level (for example sitelink, call or callout)."
+        },
+        {
+          "name": "googleAds.customerAssetStatus",
+          "label": "Account asset link status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the account-level asset link is enabled or removed."
+        },
+        {
+          "name": "googleAds.campaignAssetFieldType",
+          "label": "Campaign asset type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Type of asset linked to the campaign (for example sitelink, call or callout)."
+        },
+        {
+          "name": "googleAds.campaignAssetStatus",
+          "label": "Campaign asset link status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the campaign-level asset link is enabled, paused or removed."
+        },
+        {
+          "name": "googleAds.assetApprovalStatus",
+          "label": "Asset approval status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Google Ads policy approval status of the asset."
+        },
+        {
+          "name": "googleAds.assetReviewStatus",
+          "label": "Asset review status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Google Ads policy review status of the asset."
+        },
+        {
+          "name": "googleAds.assetText",
+          "label": "Asset text",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Text content of a text asset, such as a headline or description."
+        },
+        {
+          "name": "googleAds.sitelinkText",
+          "label": "Sitelink text",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Link text shown for a sitelink asset."
+        },
+        {
+          "name": "googleAds.hourOfDay",
+          "label": "Hour of day",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Hour of the day (0 to 23) in which the ad activity happened."
+        },
+        {
+          "name": "googleAds.dayOfWeek",
+          "label": "Day of week",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Day of the week in which the ad activity happened (for example Monday)."
+        },
+        {
+          "name": "googleAds.adScheduleDayOfWeek",
+          "label": "Ad schedule day",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Day of the week in an ad schedule rule (for example Monday)."
+        },
+        {
+          "name": "googleAds.adScheduleStartHour",
+          "label": "Ad schedule start hour",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Start hour (0 to 23) of an ad schedule rule."
+        },
+        {
+          "name": "googleAds.adScheduleEndHour",
+          "label": "Ad schedule end hour",
+          "kind": "dimension",
+          "type": "number",
+          "description": "End hour (0 to 24) of an ad schedule rule."
+        },
+        {
+          "name": "googleAds.campaignCriterionBidModifier",
+          "label": "Bid adjustment",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Bid modifier applied to the campaign criterion. 1 means no change."
+        },
+        {
+          "name": "googleAds.qualityScore",
+          "label": "Quality score",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Keyword quality score from 1 to 10, shown once Google Ads has enough data. Current value; not available by date in Google Ads. Search keywords only.",
+          "format": {
+            "type": "decimal",
+            "precision": 0
+          }
+        },
+        {
+          "name": "googleAds.creativeQualityScore",
+          "label": "Ad relevance",
+          "kind": "dimension",
+          "type": "string",
+          "description": "How relevant the ad is to the keyword (below average, average or above average)."
+        },
+        {
+          "name": "googleAds.postClickQualityScore",
+          "label": "Landing page experience",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Landing page experience rating for the keyword (below average, average or above average)."
+        },
+        {
+          "name": "googleAds.searchPredictedCtr",
+          "label": "Expected CTR",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Predicted click-through rate for the keyword in search (below average, average or above average)."
+        },
+        {
+          "name": "googleAds.adStrength",
+          "label": "Ad strength",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Google Ads rating of a responsive search ad's strength (for example poor, average, good or excellent)."
+        },
+        {
+          "name": "googleAds.rsaHeadlines",
+          "label": "Headlines",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Headlines of a responsive search ad, separated by semicolons. A pinned headline shows its position in brackets. Filters match the joined text."
+        },
+        {
+          "name": "googleAds.rsaDescriptions",
+          "label": "Descriptions",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Descriptions of a responsive search ad, separated by semicolons. A pinned description shows its position in brackets. Filters match the joined text."
+        },
+        {
+          "name": "googleAds.rsaPath1",
+          "label": "Display path 1",
+          "kind": "dimension",
+          "type": "string",
+          "description": "First display path text of a responsive search ad."
+        },
+        {
+          "name": "googleAds.rsaPath2",
+          "label": "Display path 2",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Second display path text of a responsive search ad."
+        },
+        {
+          "name": "googleAds.assetPerformanceLabel",
+          "label": "Asset performance",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Performance label of an asset used in an ad (for example best, good, low or learning)."
+        },
+        {
+          "name": "googleAds.adAssetFieldType",
+          "label": "Ad asset type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Type of asset used in the ad (for example headline, description or image)."
+        },
+        {
+          "name": "googleAds.adAssetPinnedField",
+          "label": "Pinned position",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Position where the asset is pinned in the ad. Blank when not pinned."
+        },
+        {
+          "name": "googleAds.adAssetEnabled",
+          "label": "Ad asset enabled",
+          "kind": "dimension",
+          "type": "boolean",
+          "description": "Whether the asset is enabled in the ad."
+        },
+        {
+          "name": "googleAds.campaignTargetGoogleSearch",
+          "label": "Targets Google Search",
+          "kind": "dimension",
+          "type": "boolean",
+          "description": "Whether the campaign serves on Google Search."
+        },
+        {
+          "name": "googleAds.campaignTargetSearchNetwork",
+          "label": "Targets search partners",
+          "kind": "dimension",
+          "type": "boolean",
+          "description": "Whether the campaign serves on the Google Search Partners network."
+        },
+        {
+          "name": "googleAds.campaignTargetContentNetwork",
+          "label": "Targets Display Network",
+          "kind": "dimension",
+          "type": "boolean",
+          "description": "Whether the campaign serves on the Display Network."
+        },
+        {
+          "name": "googleAds.geoTargetRegion",
+          "label": "Region",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Region where the ad was shown, by name."
+        },
+        {
+          "name": "googleAds.geoTargetCity",
+          "label": "City",
+          "kind": "dimension",
+          "type": "string",
+          "description": "City of the user's location or area of interest that triggered the ad, as Google's full name (for example 'Sydney,New South Wales,Australia')."
+        },
+        {
+          "name": "googleAds.geoTargetMostSpecificLocation",
+          "label": "Location",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Most specific location where the ad was shown, by name (city, region or country)."
+        },
+        {
+          "name": "googleAds.geoTargetCountry",
+          "label": "Country",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Country where the ad was shown, by name."
+        },
+        {
+          "name": "googleAds.geoTargetPostalCode",
+          "label": "Postcode",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Postcode where the ad was shown, by name."
+        },
+        {
+          "name": "googleAds.geoLocationType",
+          "label": "Location type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the location is where the user was (location of presence) or an area they searched for or showed interest in (area of interest)."
+        },
+        {
+          "name": "googleAds.campaignLocationTarget",
+          "label": "Targeted location",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Location targeted by the campaign, by name. With measures, shows performance per targeted location."
         }
       ]
     }

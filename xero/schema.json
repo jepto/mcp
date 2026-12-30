@@ -124,7 +124,7 @@
           "label": "Status",
           "kind": "dimension",
           "type": "string",
-          "description": "Current workflow status of the invoice in Xero. Jepto syncs all statuses including DRAFT, VOIDED, and DELETED — filter before reporting totals."
+          "description": "Current workflow status of the invoice in Xero. Includes every synced status, such as DRAFT, VOIDED and DELETED."
         },
         {
           "name": "xero.invoices.date",
@@ -207,7 +207,7 @@
           "label": "Line amount",
           "kind": "metric",
           "type": "number",
-          "description": "Gross line amount from Xero. Not P&L-grade on its own — use lineAmountNet for expense/revenue analysis.",
+          "description": "Gross line amount from Xero. The net amount is in lineAmountNet.",
           "aggregation": "SUM",
           "format": {
             "type": "currency",

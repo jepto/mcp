@@ -1,7 +1,7 @@
 {
   "source": "googleBusinessProfile",
   "name": "Google Business Profile",
-  "schemaVersion": "1.1.12",
+  "schemaVersion": "1.2.1",
   "entities": [
     {
       "name": "locations",
@@ -247,16 +247,84 @@
           "label": "Primary services",
           "kind": "dimension",
           "type": "string",
-          "description": "Services listed for this business location, based on the primary category.",
-          "calculated": true
+          "description": "Services listed under the location's primary category, separated by commas. Includes Google's predefined services and custom services."
         },
         {
           "name": "googleBusinessProfile.locationAdditionalServices",
           "label": "Additional services",
           "kind": "dimension",
           "type": "string",
-          "description": "Services listed for this business location, based on the additional categories.",
-          "calculated": true
+          "description": "Services listed under the location's additional categories, separated by commas. Includes Google's predefined services and custom services."
+        },
+        {
+          "name": "googleBusinessProfile.locationServiceName",
+          "label": "Service",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Name of a service offered at this business location. Shows one row per service."
+        },
+        {
+          "name": "googleBusinessProfile.locationServiceType",
+          "label": "Service type",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the service is one of Google's predefined services (structured) or a custom service added by the business (freeForm)."
+        },
+        {
+          "name": "googleBusinessProfile.locationServiceTypeId",
+          "label": "Service type ID",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Google's ID for a predefined service, such as job_type_id:deep_clean. Empty for custom services."
+        },
+        {
+          "name": "googleBusinessProfile.locationServiceCategory",
+          "label": "Service category",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Business category the service is listed under."
+        },
+        {
+          "name": "googleBusinessProfile.locationServiceCategoryId",
+          "label": "Service category ID",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Google's ID for the business category the service is listed under, such as categories/gcid:plumber."
+        },
+        {
+          "name": "googleBusinessProfile.locationServiceCategoryScope",
+          "label": "Service category scope",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the service is listed under the primary category (primary) or an additional category (additional)."
+        },
+        {
+          "name": "googleBusinessProfile.locationServiceDescription",
+          "label": "Service description",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Description of the service, as entered on the Business Profile."
+        },
+        {
+          "name": "googleBusinessProfile.locationServiceLanguageCode",
+          "label": "Service language",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Language of a custom service's name and description, such as en."
+        },
+        {
+          "name": "googleBusinessProfile.locationServicePrice",
+          "label": "Service price",
+          "kind": "dimension",
+          "type": "number",
+          "description": "Price shown for the service on the Business Profile, in its own currency."
+        },
+        {
+          "name": "googleBusinessProfile.locationServicePriceCurrency",
+          "label": "Service price currency",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Currency of the service price, such as AUD."
         },
         {
           "name": "googleBusinessProfile.locationMapsLink",
@@ -322,6 +390,11 @@
           "type": "number",
           "description": "Share of reviews in range that have an owner reply.",
           "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "fraction"
+          },
           "calculated": true,
           "formula": "Replied reviews ÷ Review count"
         }
@@ -604,7 +677,7 @@
           "label": "Search impressions",
           "kind": "metric",
           "type": "number",
-          "description": "Number of times the business profile appeared in Google Search results. (Desktop + Mobile)",
+          "description": "Number of times the business profile appeared in Google Search results, on desktop and mobile.",
           "aggregation": "SUM"
         },
         {
@@ -628,7 +701,7 @@
           "label": "Maps impressions",
           "kind": "metric",
           "type": "number",
-          "description": "Number of times the business profile appeared in Google Maps results. (Desktop + Mobile)",
+          "description": "Number of times the business profile appeared in Google Maps results, on desktop and mobile.",
           "aggregation": "SUM"
         },
         {
@@ -720,7 +793,7 @@
           "label": "Impressions (desktop)",
           "kind": "metric",
           "type": "number",
-          "description": "Number of times the business profile appeared in Google Search and Maps on desktop. Multiple impressions by a unique user within a single day are counted once.",
+          "description": "Number of times the business profile appeared in Google Search and Maps on desktop.",
           "aggregation": "SUM",
           "calculated": true,
           "formula": "Search impressions (desktop) + Maps impressions (desktop)"
@@ -730,7 +803,7 @@
           "label": "Impressions (mobile)",
           "kind": "metric",
           "type": "number",
-          "description": "Number of times the business profile appeared in Google Search and Maps on mobile. Multiple impressions by a unique user within a single day are counted once.",
+          "description": "Number of times the business profile appeared in Google Search and Maps on mobile.",
           "aggregation": "SUM",
           "calculated": true,
           "formula": "Search impressions (mobile) + Maps impressions (mobile)"

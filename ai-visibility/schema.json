@@ -1,8 +1,125 @@
 {
   "source": "aiVisibility",
   "name": "AI Visibility",
-  "schemaVersion": "2.7.3",
+  "schemaVersion": "2.8.1",
   "entities": [
+    {
+      "name": "prompts",
+      "label": "Prompts",
+      "description": "Tracked prompts as they are set up now: text, topic, intent, location, AI engines, frequency and status. One row per prompt, paused prompts included. Deleted prompts are not listed here, but their text still shows on past answers and claims through promptText. Changes show within seconds. Has no date: date ranges do not filter it. Join to results with promptId, or use promptText on answers and claims.",
+      "metrics": [
+        {
+          "name": "aiVisibility.prompts.promptCount",
+          "label": "Tracked prompts",
+          "kind": "metric",
+          "type": "integer",
+          "description": "Distinct tracked prompts for the selected filters, active and paused.",
+          "aggregation": "COUNT_DISTINCT"
+        },
+        {
+          "name": "aiVisibility.prompts.activePromptCount",
+          "label": "Active prompts",
+          "kind": "metric",
+          "type": "integer",
+          "description": "Tracked prompts that are running (not paused).",
+          "aggregation": "COUNT_DISTINCT"
+        },
+        {
+          "name": "aiVisibility.prompts.creditsPerMonth",
+          "label": "Monthly AI credits",
+          "kind": "metric",
+          "type": "integer",
+          "description": "AI credits the selected prompts reserve each month at their current engines and frequency.",
+          "aggregation": "SUM"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "aiVisibility.prompts.promptId",
+          "label": "Prompt ID",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Tracked prompt id. Matches promptId on answers, claim and claimSources."
+        },
+        {
+          "name": "aiVisibility.prompts.text",
+          "label": "Prompt",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Prompt text sent to the AI engines."
+        },
+        {
+          "name": "aiVisibility.prompts.topic",
+          "label": "Prompt topic",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Topic the prompt is grouped under, as set on the prompt (for example Untagged)."
+        },
+        {
+          "name": "aiVisibility.prompts.intent",
+          "label": "Prompt intent",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Search intent of the prompt."
+        },
+        {
+          "name": "aiVisibility.prompts.country",
+          "label": "Prompt country",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Country the prompt runs from (ISO 3166-1 alpha-2)."
+        },
+        {
+          "name": "aiVisibility.prompts.state",
+          "label": "Prompt state",
+          "kind": "dimension",
+          "type": "string",
+          "description": "US state the prompt runs from. Empty outside the US or when not set."
+        },
+        {
+          "name": "aiVisibility.prompts.platforms",
+          "label": "Prompt AI engines",
+          "kind": "dimension",
+          "type": "string",
+          "description": "AI engines the prompt runs on."
+        },
+        {
+          "name": "aiVisibility.prompts.frequency",
+          "label": "Run frequency",
+          "kind": "dimension",
+          "type": "string",
+          "description": "How often the prompt runs."
+        },
+        {
+          "name": "aiVisibility.prompts.status",
+          "label": "Prompt status",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Whether the prompt is running or paused."
+        },
+        {
+          "name": "aiVisibility.prompts.dateCreated",
+          "label": "Prompt created",
+          "kind": "dimension",
+          "type": "time",
+          "description": "When the prompt was created. Empty for some older prompts."
+        },
+        {
+          "name": "aiVisibility.prompts.dateUpdated",
+          "label": "Prompt last edited",
+          "kind": "dimension",
+          "type": "time",
+          "description": "When the prompt was last changed. Empty for some older prompts."
+        },
+        {
+          "name": "aiVisibility.prompts.clientName",
+          "label": "Client on prompt rows",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Client display name (account-level queries only)."
+        }
+      ]
+    },
     {
       "name": "answers",
       "label": "Answers",
@@ -21,7 +138,7 @@
           "label": "Brand-mentioned answers",
           "kind": "metric",
           "type": "integer",
-          "description": "Answers that mention the brand (numerator for namedRate rollups).",
+          "description": "Number of answers that mention the brand.",
           "aggregation": "SUM"
         },
         {
@@ -29,7 +146,7 @@
           "label": "Answers citing owned domains",
           "kind": "metric",
           "type": "integer",
-          "description": "Answers citing owned domains (numerator for citedRate rollups).",
+          "description": "Number of answers that cite owned domains.",
           "aggregation": "SUM"
         },
         {
@@ -37,8 +154,13 @@
           "label": "Brand mention rate",
           "kind": "metric",
           "type": "number",
-          "description": "Share of answers mentioning the brand (0–100). Weighted ratio: sum(mentionedCount)/sum(answerCount).",
+          "description": "Share of answers that mention the brand (0–100).",
           "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          },
           "calculated": true,
           "formula": "(Brand-mentioned answers ÷ Tracked answers) × 100"
         },
@@ -47,8 +169,13 @@
           "label": "Owned-domain citation rate",
           "kind": "metric",
           "type": "number",
-          "description": "Share of answers citing owned domains (0–100). Weighted ratio: sum(citedCount)/sum(answerCount).",
+          "description": "Share of answers that cite owned domains (0–100).",
           "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          },
           "calculated": true,
           "formula": "(Answers citing owned domains ÷ Tracked answers) × 100"
         },
@@ -83,14 +210,14 @@
           "label": "Answer run date",
           "kind": "dimension",
           "type": "time",
-          "description": "Run date (warehouse partition key)."
+          "description": "Date the answer was collected."
         },
         {
           "name": "aiVisibility.answers.id",
           "label": "Answer row ID",
           "kind": "dimension",
           "type": "string",
-          "description": "Stable 16-character hex id derived from the run key (promptId#platform#date). Join claims via claim.answerId = answers.id."
+          "description": "Unique ID for this answer. Claims link to it through their answer ID."
         },
         {
           "name": "aiVisibility.answers.promptId",
@@ -98,6 +225,27 @@
           "kind": "dimension",
           "type": "string",
           "description": "Tracked prompt that produced this answer."
+        },
+        {
+          "name": "aiVisibility.answers.promptText",
+          "label": "Prompt",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Text of the tracked prompt that produced this answer. Current text: if the prompt was edited, earlier rows show the new text. Deleted prompts keep their text."
+        },
+        {
+          "name": "aiVisibility.answers.promptTopic",
+          "label": "Prompt topic",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Topic set on the tracked prompt for this answer. As set on the prompt (for example Untagged)."
+        },
+        {
+          "name": "aiVisibility.answers.promptIntent",
+          "label": "Prompt intent",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Search intent of the tracked prompt for this answer."
         },
         {
           "name": "aiVisibility.answers.platform",
@@ -174,35 +322,35 @@
           "label": "Sources JSON",
           "kind": "dimension",
           "type": "string",
-          "description": "JSON array of citations in display order: position, label, url (Answers tab Sources accordion)."
+          "description": "Citations in display order, with position, label and URL."
         },
         {
           "name": "aiVisibility.answers.entities",
           "label": "Entities JSON",
           "kind": "dimension",
           "type": "string",
-          "description": "JSON array of brand/entity names also named in the answer (Also Named accordion)."
+          "description": "Brand and entity names also named in the answer."
         },
         {
           "name": "aiVisibility.answers.map",
           "label": "Map JSON",
           "kind": "dimension",
           "type": "string",
-          "description": "JSON array of local/map listings: name, lat, lng, rating, reviews, category, open, address, image, url."
+          "description": "Local and map listings in the answer, with name, location, rating, reviews, category, opening status, address, image and URL."
         },
         {
           "name": "aiVisibility.answers.relatedQueries",
           "label": "Related queries JSON",
           "kind": "dimension",
           "type": "string",
-          "description": "JSON array of related follow-up query strings, where the platform returns them."
+          "description": "Related follow-up queries, where the platform returns them."
         },
         {
           "name": "aiVisibility.answers.citationPills",
           "label": "Citation pills JSON",
           "kind": "dimension",
           "type": "string",
-          "description": "JSON array of ChatGPT citation pill metadata when present."
+          "description": "ChatGPT citation pill details, when present."
         },
         {
           "name": "aiVisibility.answers.clientName",
@@ -232,7 +380,12 @@
           "kind": "metric",
           "type": "number",
           "description": "Share of all citations attributed to this domain (0–100).",
-          "aggregation": "AVG"
+          "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          }
         },
         {
           "name": "aiVisibility.sources.citationChange",
@@ -271,7 +424,7 @@
           "label": "Pages cited",
           "kind": "metric",
           "type": "integer",
-          "description": "Distinct canonical cited page URLs for this domain (pages JSON length after merge; UTM and text fragments deduped).",
+          "description": "Number of different cited page URLs for this domain, ignoring tracking parameters and text fragments.",
           "aggregation": "MAX"
         }
       ],
@@ -288,7 +441,7 @@
           "label": "Source ID",
           "kind": "dimension",
           "type": "string",
-          "description": "Stable 16-character hex id derived from the canonical citation domain. Use domain for display."
+          "description": "Stable identifier for the cited domain. Show the domain instead."
         },
         {
           "name": "aiVisibility.sources.domain",
@@ -323,7 +476,7 @@
           "label": "Pages JSON",
           "kind": "dimension",
           "type": "string",
-          "description": "JSON list of cited pages with URL, title, and position details."
+          "description": "Cited pages, with URL, title and position."
         },
         {
           "name": "aiVisibility.sources.claimIds",
@@ -390,7 +543,7 @@
           "label": "Retrieval ID",
           "kind": "dimension",
           "type": "string",
-          "description": "Stable 16-character hex id derived from the canonical (lowercase) retrieval query text. Use query for display."
+          "description": "Stable identifier for the query. Show the query instead."
         },
         {
           "name": "aiVisibility.retrieval.query",
@@ -440,7 +593,7 @@
           "kind": "metric",
           "type": "integer",
           "description": "Number of claim rows.",
-          "aggregation": "COUNT"
+          "aggregation": "SUM"
         },
         {
           "name": "aiVisibility.claim.answerCount",
@@ -489,6 +642,11 @@
           "type": "number",
           "description": "Share of claims graded accurate (0–100).",
           "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          },
           "calculated": true,
           "formula": "(Accurate claim rows ÷ Claim rows) × 100"
         },
@@ -538,6 +696,27 @@
           "kind": "dimension",
           "type": "string",
           "description": "Tracked prompt for the answer."
+        },
+        {
+          "name": "aiVisibility.claim.promptText",
+          "label": "Prompt",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Text of the tracked prompt that produced this claim. Current text: if the prompt was edited, earlier rows show the new text. Deleted prompts keep their text."
+        },
+        {
+          "name": "aiVisibility.claim.promptTopic",
+          "label": "Prompt topic",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Topic set on the tracked prompt for this claim. As set on the prompt (for example Untagged)."
+        },
+        {
+          "name": "aiVisibility.claim.promptIntent",
+          "label": "Prompt intent",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Search intent of the tracked prompt for this claim."
         },
         {
           "name": "aiVisibility.claim.platform",
@@ -690,6 +869,27 @@
           "description": "Prompt for the answer."
         },
         {
+          "name": "aiVisibility.claimSources.promptText",
+          "label": "Prompt",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Text of the tracked prompt that produced this supporting passage. Current text: if the prompt was edited, earlier rows show the new text. Deleted prompts keep their text."
+        },
+        {
+          "name": "aiVisibility.claimSources.promptTopic",
+          "label": "Prompt topic",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Topic set on the tracked prompt for this supporting passage. As set on the prompt (for example Untagged)."
+        },
+        {
+          "name": "aiVisibility.claimSources.promptIntent",
+          "label": "Prompt intent",
+          "kind": "dimension",
+          "type": "string",
+          "description": "Search intent of the tracked prompt for this supporting passage."
+        },
+        {
           "name": "aiVisibility.claimSources.platform",
           "label": "Claim source engine",
           "kind": "dimension",
@@ -800,7 +1000,12 @@
           "kind": "metric",
           "type": "number",
           "description": "Share of answer runs that named this entity (0–100).",
-          "aggregation": "AVG"
+          "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          }
         },
         {
           "name": "aiVisibility.competitors.answerShareChange",
@@ -816,7 +1021,12 @@
           "kind": "metric",
           "type": "number",
           "description": "Share of answers mentioning this entity (0–100).",
-          "aggregation": "AVG"
+          "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          }
         },
         {
           "name": "aiVisibility.competitors.citationRate",
@@ -824,7 +1034,12 @@
           "kind": "metric",
           "type": "number",
           "description": "Share of answers citing this entity's domains (0–100).",
-          "aggregation": "AVG"
+          "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          }
         },
         {
           "name": "aiVisibility.competitors.avgPosition",
@@ -864,7 +1079,7 @@
           "label": "Competitor ID",
           "kind": "dimension",
           "type": "string",
-          "description": "Stable 16-character hex id derived from the canonical (lowercase) competitor or brand name. Use name for display."
+          "description": "Stable identifier for the competitor. Show the name instead."
         },
         {
           "name": "aiVisibility.competitors.name",
@@ -899,7 +1114,7 @@
           "label": "By platform JSON",
           "kind": "dimension",
           "type": "string",
-          "description": "JSON breakdown of mention rate by AI engine."
+          "description": "Mention rate for each AI engine."
         },
         {
           "name": "aiVisibility.competitors.clientName",
@@ -928,7 +1143,7 @@
           "label": "Overview mentioned-answer total",
           "kind": "metric",
           "type": "integer",
-          "description": "Answers that mention the brand (numerator for namedRate rollups).",
+          "description": "Number of answers that mention the brand.",
           "aggregation": "SUM"
         },
         {
@@ -936,7 +1151,7 @@
           "label": "Overview owned-citation answer total",
           "kind": "metric",
           "type": "integer",
-          "description": "Answers citing owned domains (numerator for citedRate rollups).",
+          "description": "Number of answers that cite owned domains.",
           "aggregation": "SUM"
         },
         {
@@ -944,8 +1159,13 @@
           "label": "Overview brand mention rate",
           "kind": "metric",
           "type": "number",
-          "description": "Share of answers mentioning the brand (0–100). Weighted ratio: sum(mentionedCount)/sum(answerCount).",
+          "description": "Share of answers that mention the brand (0–100).",
           "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          },
           "calculated": true,
           "formula": "(Overview mentioned-answer total ÷ Overview answer total) × 100"
         },
@@ -954,8 +1174,13 @@
           "label": "Overview owned-citation rate",
           "kind": "metric",
           "type": "number",
-          "description": "Share of answers citing owned domains (0–100). Weighted ratio: sum(citedCount)/sum(answerCount).",
+          "description": "Share of answers that cite owned domains (0–100).",
           "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          },
           "calculated": true,
           "formula": "(Overview owned-citation answer total ÷ Overview answer total) × 100"
         },
@@ -1020,8 +1245,13 @@
           "label": "Period claim accuracy rate",
           "kind": "metric",
           "type": "number",
-          "description": "Share of claims graded accurate in range (0–100). Overview entity does not expose claim numerators for weighted period rollup; value comes from the adapter aggregate.",
-          "aggregation": "AVG"
+          "description": "Share of claims graded accurate for the selected period (0–100).",
+          "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          }
         },
         {
           "name": "aiVisibility.overview.shareOfVoice",
@@ -1029,7 +1259,12 @@
           "kind": "metric",
           "type": "number",
           "description": "Brand mention slots as a share of all brand and competitor mention slots in answers (0–100).",
-          "aggregation": "AVG"
+          "aggregation": "AVG",
+          "format": {
+            "type": "percentage",
+            "precision": 2,
+            "displayScale": "percent"
+          }
         },
         {
           "name": "aiVisibility.overview.citations",
